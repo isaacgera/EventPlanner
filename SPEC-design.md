@@ -1,6 +1,6 @@
 ﻿# Event Planner - Design
 
-- **Version:** 0.1.0 | **Stack:** vanilla HTML, CSS, ES modules, no build step (Live Server / GitHub Pages)
+- **Version:** 1.0.0 | **Stack:** vanilla HTML, CSS, ES modules, no build step (Live Server / GitHub Pages)
 
 ## Why this stack
 Same family as Countdown, so `EventStore` and the date maths lift directly. No Node or bundler on Windows. ES modules need an HTTP server (Live Server), not `file://`, which is already the family rule for PWAs.
@@ -78,3 +78,10 @@ New modules: `js/palette.js` (palettes, colour maths, contrast), `js/geo.js` (ma
 
 ## v0.9.3 design notes (sort + pager bar)
 The pager moved from under the list into `#listBar` (above `#eventList`), next to `#sortBy`, matching Countdown. The pager buttons are round 44px `.pager-btn` ("‹" / "›") with `aria-disabled`; `#pagerInfo` shows "n / N" visibly (`aria-hidden`) and a full sentence in an `.sr-only` span inside a `role="status"` live region. `state.sort` (`soonest | latest | name | category`, stored under `ep_sort`) feeds one comparator in `listData()`: occasion first when grouping is on, otherwise name or occasion or date, with date or name as the tie-break; "Nearest" flips direction on the Past tab. `#listBar` is hidden when fewer than two events are listed. Changing the sort resets `state.page` to 1.
+
+## v0.9.4 to v1.0.0 design notes
+- **List controls (v0.9.4).** `.list-tools` is a flex row (`.search` grows, `.cat-wrap` is 44% wide, 8.5 to 12rem). `#listBar` is `flex-wrap: wrap`: `.sort-wrap` (`flex: 1 1 0`, min 6rem), the `#groupBy` toggle (moved into the bar, so it hides with it) and the pager (`margin-left: auto`).
+- **Summary page break bug (v0.9.5).** In `render.js` `Doc.text()`, `kv()` and `check()` destructured `this.ctx` before calling `ensure()`, which can swap to a new page canvas, so overflow lines were drawn on the previous page. They now read `this.ctx` after `ensure()`. Rule for any new `Doc` method: take `this.ctx` after `ensure()`.
+- **QR code (v0.9.6).** New `js/qr.js`: own encoder, byte mode, error correction M, versions 1 to 10 (max 213 bytes), mask chosen by penalty score. `render.js` `qrTarget(ev)` returns the URL (`mapsUrl`, or a Maps address search if the link exceeds 213 bytes); `inviteBlocks` adds a `{ qr, caption }` block (white panel with a 4-module quiet zone, module size at least 5px, black on white for scanners). Option `showMap` (default true). Verified by decoding with jsQR in real Edge: 20 payload sizes (5 to 213 bytes), all three invitation styles, a pasted link, the long-link fallback, and QR off. `sw.js` precaches `js/qr.js`.
+- **Map links (v0.9.7).** `geo.js` `mapFieldValue()` returns the Maps link for coordinate-only events; `mapText()` was removed; the summary "Map" row prints `mapsUrl(ev)`. `parseLocation()` still accepts typed coordinates and Maps URLs.
+- **Release (v1.0.0).** Dev-only pages removed; `sw.js` keeps `NEVER_CACHE` for the loader and sample data. Publishing scan (no employer or personal identifiers, no local paths) before the first push. Reusable test tools live in `Projects\scripts\edge-cdp\` (`ep-cdp-lib.mjs`, `ep-phone-real.mjs`, `ep-pager-real.mjs`, `ep-toast-real.mjs`, `ep-qr-dec.mjs`, `ep-shots.mjs`); `ep-qr-dec.mjs` needs `jsQR.js` downloaded with curl to `C:\Temp` (npm is blocked on this network).

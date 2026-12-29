@@ -1,6 +1,6 @@
 ﻿# Event Planner - Requirements
 
-- **Category:** Home | **Tier:** Medium | **Mode:** Quick Spec | **Status:** In Progress (v0.1.0)
+- **Category:** Home | **Tier:** Medium | **Mode:** Quick Spec | **Status:** Built (v1.0.0, live on GitHub Pages, 29 Dec 2026)
 - **Build flags agreed 22 Dec 2026:** rigour Medium; vanilla HTML/CSS/ES modules, no build step; mobile-first installable PWA that also works on tablet and laptop; GitHub Pages + Live Server; MIT licence; local-first, no server, no external dependencies.
 
 ## Summary
@@ -56,3 +56,12 @@ Budget and costs, per-guest personalised invitations, reminders/notifications, m
 
 ## v0.9.3 addition (23 Dec 2026)
 27. **Sort.** A sort control above the list (left of the pager) with the same choices as Countdown: **Nearest first** (default: earliest date for Upcoming, most recent for Past), **Furthest first**, **By name** (A to Z, case-insensitive, numbers in order), **By occasion** (A to Z, then by date). It sorts the whole list, not just the page, returns to page 1, keeps the open event, and the choice is remembered on the device. With Group by occasion on, occasions stay together and the chosen order applies inside each group. The sort/pager bar is shown only when two or more events are listed; the buttons keep 44px targets and fit one row down to 320px wide.
+
+## v0.9.4 to v1.0.0 additions (29 Dec 2026)
+28. **List controls in two rows.** Row 1: search and the occasion filter. Row 2: sort, a compact "Group" checkbox (accessible name "Group by occasion") and the pager. Row 2 is hidden when fewer than two events are listed. At about 320px wide the pager may wrap to a third row.
+29. **Summary page breaks.** Text that runs past the bottom of a page continues on the next page without drawing over the previous page (fixed in v0.9.5; affected long plan text, Details rows and to-do items).
+30. **Map link and invitation QR code.** Locations are entered and shown as a Google Maps link, never as raw coordinates (form field "Map link", "Use my current location" fills a link, the summary prints the link). The invitation shows a "Scan for directions" QR code for the venue link (coordinates, else the pasted link, else a Maps search for the address or venue). Option "Show map QR code" (on by default; offered only when the event has a location). Typed "latitude, longitude" is still accepted and converted. The text invitation already includes the full link.
+31. **Release.** v1.0.0: user guide, overview, README, CHANGELOG, three install screenshots; published to `isaacgera/EventPlanner` with GitHub Pages.
+
+## Verification status
+Real-device checks on the live URL were completed by Isaac on 29 Dec 2026. Still to test: the Countdown to Event Planner sync (same browser, `isaacgera.github.io`).

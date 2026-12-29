@@ -122,5 +122,21 @@ Placeholder folder + docs created from the Ideas backlog via the New App Scaffol
 - Version 1.0.0 (`config.js`, SW cache `event-planner-v1.0.0`). Deleted dev-only `test.html`, `mobile-test.html`, `sample-verify.html` (Isaac approved earlier).
 - Created the 3 manifest screenshots in `icons/` (real Edge, sample data): narrow list and narrow detail 780x1688, wide 1440x900.
 - Wrote README.md, CHANGELOG.md, userguide.html, overview.html (replaced the scaffold stubs). Branding footer on both HTML docs.
-- Publishing scan (denylist: EIN, App ID, bt.com, runner tags, GitLab, "BT", OneDrive path, Zscaler, local paths) over the whole folder: clean after genericising 5 wording hits in SESSION-LOG, SPEC-requirements and SPEC-tasks.
+- Publishing scan (employer and personal identifiers, internal hosts, local paths) over the whole folder: clean after genericising 5 wording hits in SESSION-LOG, SPEC-requirements and SPEC-tasks.
 - Still to do: Isaac's go to create `isaacgera/EventPlanner` and push; verify the live Pages site; set Ideas.md row to Built; real-device checks on the live URL (installed iPhone share/PDF, Android, offline, location prompt).
+
+## v1.0.0 SHIPPED - 29 Dec 2026
+- Pushed commit `629fef1` to `isaacgera/EventPlanner` (main); GitHub Pages live at https://isaacgera.github.io/EventPlanner/.
+- Live check in real Edge: title and v1.0.0 shown; service worker active with cache `event-planner-v1.0.0`; manifest (id `./`), 3 icons, 3 screenshots, `js/qr.js`, user guide, overview, sample data all return 200; importing the sample data adds 50 and the list shows 10 cards.
+- Ideas.md row set to `Built (Event Planner v1.0.0)` locally (public backlog repo not pushed; needs Isaac's go).
+- Still open: real-device checks on the live URL (installed iPhone: share/save image and PDF, Add to Home Screen; Android install; offline; location prompt; scanning the invitation QR with a phone), Countdown v1.2.5 phone re-test, `SPEC-requirements.md`/`SPEC-design.md` notes for v0.9.4 to v0.9.7.
+
+## Wrap-up - 29 Dec 2026
+- Docs synced: SPEC-requirements (status Built v1.0.0; items 28 to 31 and "Not yet verified"), SPEC-design (v0.9.4 to v1.0.0 notes), SPEC-tasks (Next list refreshed). Sample data on the live site: open `load-sample-data.html` on the same site, then Load (merge); Remove deletes only sample records.
+- Local, not yet pushed: these doc edits (commit after `629fef1`) and the Ideas.md Built flip.
+- Next session: real-device checks on the live URL, same-origin check with Countdown, push the docs commit and the backlog (each needs Isaac's go).
+
+## Final wrap-up - 29 Dec 2026
+- Isaac completed the phone checks on the live app (including loading the sample data). Real-device verification is done.
+- Still to test later: Countdown to Event Planner sync on `isaacgera.github.io` (same browser, not the installed app): (1) an event added in Countdown shows in Event Planner; (2) guest, to-do, menu and venue added in Event Planner survive an edit in Countdown 1.2.5; (3) importing an older backup does not overwrite a newer event; (4) monthly repeat on the 31st does not drift.
+- Local, not yet pushed: docs commit after `629fef1` and the Ideas.md Built flip (each needs Isaac's go).

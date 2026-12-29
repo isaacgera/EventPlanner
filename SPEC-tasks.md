@@ -45,20 +45,18 @@
 - [x] Desktop harness 132/132 PASS
 - [x] The 4 phone FAILs investigated (23 Dec): NOT app bugs. Headless Edge's virtual-time mode barely paints, so fades look stalled and iframes render blank; and taps within ~60 ms of a fade can be swallowed by the browser. A real-time Edge DevTools test (real mouse events, fades on) passes all 22 checks. Tool saved at `Projects\scripts\edge-cdp\` (ep-cdp-lib.mjs + ep-phone-real.mjs; also reusable for the release screenshots).
 - [x] F Countdown v1.2.5 built and tested (23 Dec): keeps unknown fields, merges import by updatedAt, repeat-drift fix; 16/16 real-Edge checks pass. SHIPPED 23 Dec 2026: committed `77582a7` and pushed to `isaacgera/CountdownTimer` (main); Ideas.md row set to Built v1.2.5 locally (backlog repo not pushed). Still to do: phone re-test after Pages updates.
-- [x] G Release prep (29 Dec 2026): dev files deleted; 3 manifest screenshots created; README, userguide.html, overview.html, CHANGELOG written; version 1.0.0; publishing scan clean (no BT/employee identifiers; SESSION-LOG wording genericised)
-- [ ] G Release publish: repo isaacgera/EventPlanner + GitHub Pages (needs Isaac's go), then verify live and set Ideas.md -> Built (Event Planner v1.0.0)
+- [x] G Release prep (29 Dec 2026): dev files deleted; 3 manifest screenshots created; README, userguide.html, overview.html, CHANGELOG written; version 1.0.0; publishing scan clean (no employer or personal identifiers; SESSION-LOG wording genericised)
+- [x] G Release publish (29 Dec 2026): `isaacgera/EventPlanner` pushed (629fef1), Pages live, verified; Ideas.md set to Built (Event Planner v1.0.0). Note: the SESSION-LOG and SPEC-tasks edits made after this commit are local until the next push.
 - [x] v0.9.4 two-row list controls; v0.9.5 summary page-break fix; v0.9.6 invitation map QR code; v0.9.7 map links instead of coordinates
 - [x] v0.9.1 title-bar light/dark + colours buttons on phones; v0.9.2 pagination (10 per page): built and tested in real Edge (23 Dec)
 - [ ] Real-device checks (installed iPhone share/export/PDF, Android, offline, location prompt)
 
-## Next
-- [ ] Phone-width visual check and real-device check (Android, installed iPhone: export via share sheet)
-- [ ] Sign-off from Isaac, then 1.0.0 release pass: version, changelog, userguide.html, overview.html, README, branding check
-- [ ] Remove `test.html` (dev-only harness) before publishing
-- [ ] Create personal GitHub repo and enable Pages; confirm same-origin sharing with Countdown
-- [ ] **Countdown fix:** make `EventStore.normalise()` preserve unknown fields and make import merge; port after sign-off (prototype-first rule). Until then, editing a shared event in Countdown drops planner data.
-- [ ] Run Pre-Live Testing Agent, PWA Readiness Checker and Use Case Agent before go-live
-- [ ] Flip Ideas.md to `Built (Event Planner v1.0.0)` after sign-off
+## Next (after v1.0.0)
+- [x] Real-device checks on the live URL done by Isaac (29 Dec 2026), including sample data
+- [ ] Countdown to Event Planner sync test on `isaacgera.github.io`, same browser (events show in both; planner data survives a Countdown 1.2.5 edit; older import does not overwrite newer; monthly repeat on the 31st does not drift)
+- [ ] Push the docs-only commit (SESSION-LOG, SPEC-requirements, SPEC-design, SPEC-tasks updated after `629fef1`)
+- [ ] Push the public Ideas.md backlog repo (needs Isaac's go)
+- [x] Done earlier: Countdown fix (v1.2.5), Pre-Live, PWA Readiness and Use Case audits, test.html removal, repo and Pages, Ideas.md flip
 
 ## v1.1 ideas
 Budget and costs, shopping totals and food quantities, reminders, merged all-events view, repeat editing in the form.
