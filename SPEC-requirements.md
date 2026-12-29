@@ -1,0 +1,58 @@
+﻿# Event Planner - Requirements
+
+- **Category:** Home | **Tier:** Medium | **Mode:** Quick Spec | **Status:** In Progress (v0.1.0)
+- **Build flags agreed 22 Dec 2026:** rigour Medium; vanilla HTML/CSS/ES modules, no build step; mobile-first installable PWA that also works on tablet and laptop; GitHub Pages + Live Server; MIT licence; local-first, no server, no external dependencies.
+
+## Summary
+Plan an occasion in one place: details, guests and RSVPs, a to-do and shopping list, a menu, and a countdown. Builds on Countdown Timer's shared event record (`forje_events_v1`, `forje-events` envelope) by adding optional fields, not by forking it.
+
+## Requirements (v1)
+1. **Events.** Create, edit, delete. Fields: name, date, optional time, occasion (category), venue, address, short note (140, shared with Countdown), plan (free text, 2000).
+2. **List.** Upcoming and Past views with counts, search, nearest-first (Past most recent first). Card shows date, venue, countdown label, going count, tasks done.
+3. **Detail.** Live countdown (days, hours, minutes; all-day events show days), summary stats, facts, plan.
+4. **Guests.** Name, party size (1-50), RSVP (Invited, Going, Maybe, Can't come); headcount summary; change RSVP; remove.
+5. **To-do and Buy.** Items typed To do or To buy, tick off, progress bar, remove.
+6. **Menu.** Dish or drink, course (Starter, Main, Side, Dessert, Drinks, Other), optional note; grouped by course.
+7. **Countdown interop.** Events created in Countdown appear here with no migration. Fields Event Planner adds are never dropped by Event Planner's own edits or imports.
+8. **Backup.** Export and Import in the `forje-events` envelope; import merges by id, validates, rejects unknown files, skips bad records, caps file size (5 MB) and list lengths.
+9. **Layout.** Phone: one pane at a time with Back (including browser back). From 900px: list left, detail right.
+10. **Theme and a11y.** Light/dark (follows OS, manual toggle persists), keyboard access, tab roles with arrow keys, labelled controls, 44px targets, visible focus, reduced-motion support.
+11. **PWA.** Installable, offline after first load, update applies on next open.
+
+## Out of scope for v1 (v1.1+)
+Budget and costs, food order quantities and shopping totals, guest contact details, reminders/notifications, recurring-event editing UI (repeat fields are preserved and shown), merged "all events" view.
+
+## Data and privacy
+Local-first. Data stays in `localStorage` on the device. Nothing is sent anywhere. No analytics.
+
+## Known cross-app risk
+Countdown's `EventStore.normalise()` rebuilds records from a fixed field list, so editing or importing in Countdown **drops** Event Planner fields. Fix in Countdown (preserve unknown fields) before relying on both apps against the same data. See SPEC-tasks.
+
+## v0.2.0 additions (22 Dec 2026)
+12. **Occasion grouping.** Optional "Group by occasion" toggle (remembered), filter by occasion, and user-defined occasions ("+ New occasion...", remembered on the device).
+13. **Repeat.** Does not repeat, every day, week, month, year, or custom "every N day(s)/week(s)/month(s)/year(s)" (1-999). Daily is stored as custom 1 day. Repeating events never move to Past.
+14. **Personalise.** Eight two-colour palettes (main + accent) plus a custom pair; adjusted automatically for readable contrast in light and dark. Saved on the device and applied before first paint.
+15. **Host details.** Host name, phone, email, up to 5 co-hosts (name + phone), optional "reply by" date. Shown on the overview with tap-to-call and mailto links.
+16. **Venue map.** One field accepting a Google Maps link or "latitude, longitude"; coordinates are extracted when the link contains them; "Use my current location" button; "Open in Google Maps" link. No API key, no network calls.
+17. **Invitation.** Generated in the app from the event: Classic, Festive or Minimal style, optional personal message, optional host contact. Output: share sheet (picture), PNG, PDF (A4), copy as text. One invitation for everyone (per-guest names are a later option).
+18. **Event summary.** A4 report for the host: details, hosts, stats, plan, guests with RSVPs, to-do and buy lists, menu; choose sections; multi-page; PNG (stacked) or PDF; shared as PDF. Reminder shown that it lists guest names.
+
+## Still out of scope
+Budget and costs, per-guest personalised invitations, reminders/notifications, merged all-events view, selectable text in PDFs.
+
+## v0.3.0 additions (22 Dec 2026)
+19. **Master guest list.** Device-level list of families or households: name, adults (0-50), kids (0-50), optional phone and group. Add, edit, delete from the menu ("Master lists") or the Guests tab. Shows entries, adults, kids and total people.
+20. **Pick guests per event.** "Pick from master list" opens a searchable checklist; ticking adds, unticking removes; a live total shows entries, adults, kids and people (and the event total including hand-added guests). The event keeps its own copy; adults and kids can be adjusted for that event without changing the master.
+21. **Guest counts.** Every guest has adults and kids; the Guests tab shows total people, adults and kids, plus going/maybe/awaiting/declined in people.
+22. **Caterers.** Device-level caterer list (name, contact number, note). Per event: shortlist up to 10 (from saved, or new and saved), choose one, clear the choice. The chosen caterer shows on the Menu tab and Overview with tap-to-call, and on the summary along with the other options.
+23. **Backup.** Export includes the master lists; import merges them by id.
+
+## v0.4.0 additions (22 Dec 2026)
+24. **Phone navigation (under 600px).** Fixed bottom bar: **Events** (default; shows the list with Upcoming/Past; from inside an event it returns to the list), **Add** (raised + button, opens New event), **Settings** (bottom sheet). On phones the title bar shows only the **Light/Dark** and **Colours** buttons at the top right (v0.9.1); the "..." menu and "+ New event" are hidden (their actions are in the bottom bar and Settings). Tablets and laptops keep the full header.
+25. **Settings sheet.** Data: Export backup, Import backup. Personalise: Colours (palette dialog), Mode (Light/Dark). Lists: Master lists. App: About (shows version). Closes on Close, backdrop tap or Escape.
+
+## v0.9.2 addition (23 Dec 2026)
+26. **Pagination (10 events per page).** The event list shows 10 events per page, as in Countdown. A compact pager ("‹ 2 / 3 ›", with the full "Page 2 of 3, events 11 to 20 of 27" read out by screen readers) sits at the top of the list, to the right of the sort control, as in Countdown (v0.9.3); it appears only when there is more than one page. Any change to what the list shows (Upcoming/Past, search, occasion filter, Group by occasion) returns to page 1. Saving or opening an event jumps to the page that holds it. Deleting the last event on the last page falls back to the previous page (never an empty page). With grouping on, 10 events (not headings) make a page, group counts are totals for the whole list, and a group that continues onto the next page repeats its heading. Buttons are 44px, keyboard operable, and use `aria-disabled` so focus is not lost at the first/last page; paging scrolls the list back into view and uses the standard fade.
+
+## v0.9.3 addition (23 Dec 2026)
+27. **Sort.** A sort control above the list (left of the pager) with the same choices as Countdown: **Nearest first** (default: earliest date for Upcoming, most recent for Past), **Furthest first**, **By name** (A to Z, case-insensitive, numbers in order), **By occasion** (A to Z, then by date). It sorts the whole list, not just the page, returns to page 1, keeps the open event, and the choice is remembered on the device. With Group by occasion on, occasions stay together and the chosen order applies inside each group. The sort/pager bar is shown only when two or more events are listed; the buttons keep 44px targets and fit one row down to 320px wide.

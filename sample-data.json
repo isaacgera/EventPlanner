@@ -1,0 +1,1383 @@
+{
+  "type": "forje-events",
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-22T09:00:00.000Z",
+  "app": "Event Planner",
+  "appVersion": "0.4.0",
+  "master": {
+    "guests": [
+      {"id": "mg_sample_01", "name": "Sharma family", "adults": 2, "kids": 2, "phone": "+91 90000 10001", "group": "Family"},
+      {"id": "mg_sample_02", "name": "Iyer family", "adults": 2, "kids": 1, "phone": "+91 90000 10002", "group": "Family"},
+      {"id": "mg_sample_03", "name": "Menon family", "adults": 2, "kids": 0, "phone": "+91 90000 10003", "group": "Family"},
+      {"id": "mg_sample_04", "name": "Reddy family", "adults": 3, "kids": 2, "phone": "+91 90000 10004", "group": "Relatives"},
+      {"id": "mg_sample_05", "name": "Nair family (Uncle Suresh)", "adults": 2, "kids": 3, "phone": "+91 90000 10005", "group": "Relatives"},
+      {"id": "mg_sample_06", "name": "Gowda family", "adults": 4, "kids": 1, "phone": "+91 90000 10006", "group": "Relatives"},
+      {"id": "mg_sample_07", "name": "Krishnan family", "adults": 2, "kids": 0, "phone": "+91 90000 10007", "group": "Relatives"},
+      {"id": "mg_sample_08", "name": "Patel family", "adults": 2, "kids": 2, "phone": "+91 90000 10008", "group": "Friends"},
+      {"id": "mg_sample_09", "name": "Singh family", "adults": 2, "kids": 1, "phone": "+91 90000 10009", "group": "Friends"},
+      {"id": "mg_sample_10", "name": "Mehta couple", "adults": 2, "kids": 0, "phone": "+91 90000 10010", "group": "Friends"},
+      {"id": "mg_sample_11", "name": "Kapoor family", "adults": 3, "kids": 1, "phone": "+91 90000 10011", "group": "Friends"},
+      {"id": "mg_sample_12", "name": "Bhat family", "adults": 2, "kids": 2, "phone": "+91 90000 10012", "group": "Friends"},
+      {"id": "mg_sample_13", "name": "Desai family", "adults": 2, "kids": 1, "phone": "+91 90000 10013", "group": "Neighbours"},
+      {"id": "mg_sample_14", "name": "Shetty family", "adults": 1, "kids": 0, "phone": "", "group": "Neighbours"},
+      {"id": "mg_sample_15", "name": "Pillai family", "adults": 2, "kids": 2, "phone": "+91 90000 10015", "group": "Neighbours"},
+      {"id": "mg_sample_16", "name": "Joshi family", "adults": 2, "kids": 0, "phone": "+91 90000 10016", "group": "Neighbours"},
+      {"id": "mg_sample_17", "name": "Chopra family", "adults": 2, "kids": 1, "phone": "+91 90000 10017", "group": "Work"},
+      {"id": "mg_sample_18", "name": "Ravi Verma", "adults": 1, "kids": 0, "phone": "", "group": "Work"},
+      {"id": "mg_sample_19", "name": "Naidu family", "adults": 2, "kids": 1, "phone": "+91 90000 10019", "group": "Work"},
+      {"id": "mg_sample_20", "name": "Thomas family (St. Mark's)", "adults": 2, "kids": 2, "phone": "+91 90000 10020", "group": "Church"},
+      {"id": "mg_sample_21", "name": "D'Souza family", "adults": 2, "kids": 1, "phone": "+91 90000 10021", "group": "Church"},
+      {"id": "mg_sample_22", "name": "Clarke family (UK)", "adults": 2, "kids": 2, "phone": "+44 7700 900 123", "group": "Relatives"},
+      {"id": "mg_sample_23", "name": "Thompson family (UK)", "adults": 2, "kids": 0, "phone": "+44 7700 900 456", "group": "Friends"},
+      {"id": "mg_sample_24", "name": "Walsh family (UK)", "adults": 2, "kids": 1, "phone": "+44 7700 900 789", "group": "Friends"},
+      {"id": "mg_sample_25", "name": "Harper family (UK)", "adults": 4, "kids": 0, "phone": "", "group": "Relatives"}
+    ],
+    "caterers": [
+      {"id": "mc_sample_01", "name": "Spice Route Catering", "phone": "+91 90000 20001", "note": "Veg and non-veg, minimum 40 plates"},
+      {"id": "mc_sample_02", "name": "Amma's Kitchen", "phone": "+91 90000 20002", "note": "South Indian tiffin and meals"},
+      {"id": "mc_sample_03", "name": "Tandoor Nights", "phone": "+91 90000 20003", "note": "North Indian, live counter"},
+      {"id": "mc_sample_04", "name": "Bake & Brew Co.", "phone": "+91 90000 20004", "note": "Cakes and desserts"},
+      {"id": "mc_sample_05", "name": "Pearl Caterers (Whitefield)", "phone": "+91 90000 20005", "note": "Budget-friendly buffet"},
+      {"id": "mc_sample_06", "name": "London Curry House Events", "phone": "+44 7700 900 555", "note": "UK: party platters, London only"}
+    ]
+  },
+  "events": [
+    {
+      "id": "ev_sample_001",
+      "title": "Diwali Dinner at Home",
+      "date": "2025-10-20T19:00:00+05:30",
+      "allDay": false,
+      "category": "Holiday",
+      "repeat": "none",
+      "notes": "Bring sweets for the kids' table",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Home (Indiranagar)",
+      "venueAddress": "24, 5th Cross, Indiranagar, Bengaluru 560038",
+      "venueLat": 12.9719,
+      "venueLng": 77.6408,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=12.9719,77.6408",
+      "plan": "Run of show\n7:00 pm  Guests arrive, lamps lit on the terrace\n7:30 pm  Puja and aarti at the home mandir\n8:00 pm  Starters outside, snack counter by the garden\n8:45 pm  Dinner buffet, veg and non-veg counters\n9:45 pm  Kids' sparkler hour and rangoli photos\n10:15 pm  Sweets and chai, then goodbyes\n\nSetup\nTables for 36, two food counters, extra chairs borrowed from the neighbours.\n\nRoles\nPriya: puja and the mandir lamps\nArjun: drinks and the bar corner\nCaterer: buffet, serving staff and clean-up\n\nNotes\nKeep the sparkler box away from the kids' tables. Two fire extinguishers stay by the kitchen door. Check the power backup before the day.",
+      "hostName": "Ananya Rao",
+      "hostPhone": "+91 90000 30001",
+      "hostEmail": "ananya.rao@example.com",
+      "coHosts": [
+        {"id": "ev_sample_001_h01", "name": "Arjun Rao", "phone": "+91 90000 30002"}
+      ],
+      "rsvpBy": "2025-10-10",
+      "inviteMessage": "Come hungry! Lamps, sweets and a late dinner on the terrace. Please RSVP by 10 October.",
+      "guests": [
+        {"id": "ev_sample_001_g01", "name": "Sharma family", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_01"},
+        {"id": "ev_sample_001_g02", "name": "Iyer family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_02"},
+        {"id": "ev_sample_001_g03", "name": "Reddy family", "adults": 3, "kids": 2, "count": 5, "rsvp": "yes", "masterId": "mg_sample_04"},
+        {"id": "ev_sample_001_g04", "name": "Nair family (Uncle Suresh)", "adults": 2, "kids": 2, "count": 4, "rsvp": "maybe", "masterId": "mg_sample_05"},
+        {"id": "ev_sample_001_g05", "name": "Patel family", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_08"},
+        {"id": "ev_sample_001_g06", "name": "Pillai family", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_15"},
+        {"id": "ev_sample_001_g07", "name": "Kapoor family", "adults": 3, "kids": 1, "count": 4, "rsvp": "no", "masterId": "mg_sample_11"},
+        {"id": "ev_sample_001_g08", "name": "Gowda family", "adults": 4, "kids": 1, "count": 5, "rsvp": "maybe", "masterId": "mg_sample_06"},
+        {"id": "ev_sample_001_g09", "name": "Grandpa Venkat", "adults": 1, "kids": 0, "count": 1, "rsvp": "yes"},
+        {"id": "ev_sample_001_g10", "name": "Aunt Lata", "adults": 1, "kids": 0, "count": 1, "rsvp": "yes"},
+        {"id": "ev_sample_001_g11", "name": "Sneha (college friend)", "adults": 1, "kids": 0, "count": 1, "rsvp": "invited"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_001_t01", "text": "Book the terrace and generator backup", "kind": "todo", "done": true},
+        {"id": "ev_sample_001_t02", "text": "Buy diyas and LED lights", "kind": "buy", "done": true},
+        {"id": "ev_sample_001_t03", "text": "Order mithai from Sweet House", "kind": "buy", "done": true},
+        {"id": "ev_sample_001_t04", "text": "Rangoli kits for the kids", "kind": "todo", "done": true},
+        {"id": "ev_sample_001_t05", "text": "Clean the puja room", "kind": "todo", "done": true},
+        {"id": "ev_sample_001_t06", "text": "Print name cards for kids' table", "kind": "todo", "done": false}
+      ],
+      "menu": [
+        {"id": "ev_sample_001_m01", "item": "Paneer tikka", "course": "Starter", "note": "Jain option available"},
+        {"id": "ev_sample_001_m02", "item": "Tomato shorba", "course": "Starter", "note": ""},
+        {"id": "ev_sample_001_m03", "item": "Vegetable biryani", "course": "Main", "note": ""},
+        {"id": "ev_sample_001_m04", "item": "Chicken biryani", "course": "Main", "note": "Separate serving spoon"},
+        {"id": "ev_sample_001_m05", "item": "Dal makhani", "course": "Main", "note": ""},
+        {"id": "ev_sample_001_m06", "item": "Jeera rice", "course": "Side", "note": ""},
+        {"id": "ev_sample_001_m07", "item": "Gulab jamun", "course": "Dessert", "note": ""},
+        {"id": "ev_sample_001_m08", "item": "Masala chai and coffee", "course": "Drinks", "note": ""}
+      ],
+      "caterers": [
+        {"id": "mc_sample_01", "name": "Spice Route Catering", "phone": "+91 90000 20001", "note": "Veg and non-veg, minimum 40 plates"},
+        {"id": "mc_sample_02", "name": "Amma's Kitchen", "phone": "+91 90000 20002", "note": "South Indian tiffin and meals"}
+      ],
+      "catererId": "mc_sample_02"
+    },
+    {
+      "id": "ev_sample_002",
+      "title": "Ananya's 9th birthday party",
+      "date": "2025-07-12T16:00:00+05:30",
+      "allDay": false,
+      "category": "Birthday",
+      "repeat": "none",
+      "notes": "Theme: space",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Little Explorers Play Cafe",
+      "venueAddress": "5th Block, Koramangala, Bengaluru 560095",
+      "guests": [
+        {"id": "ev_sample_002_g01", "name": "Patel family", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_08"},
+        {"id": "ev_sample_002_g02", "name": "Singh family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_09"},
+        {"id": "ev_sample_002_g03", "name": "Bhat family", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_12"},
+        {"id": "ev_sample_002_g04", "name": "Class 4B friends", "adults": 0, "kids": 6, "count": 6, "rsvp": "yes"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_002_t01", "text": "Order cake (space theme)", "kind": "buy", "done": true},
+        {"id": "ev_sample_002_t02", "text": "Goodie bags", "kind": "buy", "done": true},
+        {"id": "ev_sample_002_t03", "text": "Balloons and banner", "kind": "buy", "done": true}
+      ]
+    },
+    {
+      "id": "ev_sample_003",
+      "title": "Anniversary dinner",
+      "date": "2025-08-02",
+      "allDay": true,
+      "category": "Anniversary",
+      "repeat": "none",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner"
+    },
+    {
+      "id": "ev_sample_004",
+      "title": "Meera's farewell lunch",
+      "date": "2025-06-27T13:00:00+05:30",
+      "allDay": false,
+      "category": "Gathering",
+      "repeat": "none",
+      "notes": "Collect gift money in the team group",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Terrace Cafe, Indiranagar",
+      "guests": [],
+      "tasks": [
+        {"id": "ev_sample_004_t01", "text": "Book cake", "kind": "buy", "done": true},
+        {"id": "ev_sample_004_t02", "text": "Gift card collection", "kind": "todo", "done": true},
+        {"id": "ev_sample_004_t03", "text": "Confirm table for 12", "kind": "todo", "done": true}
+      ]
+    },
+    {
+      "id": "ev_sample_005",
+      "title": "Coorg family trip",
+      "date": "2025-09-19",
+      "allDay": true,
+      "category": "Trip",
+      "repeat": "none",
+      "notes": "Homestay check-in after 2 pm",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Madikeri homestay",
+      "venueAddress": "Madikeri, Kodagu, Karnataka",
+      "guests": [
+        {"id": "ev_sample_005_g01", "name": "Sharma family", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_01"},
+        {"id": "ev_sample_005_g02", "name": "Iyer family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_02"},
+        {"id": "ev_sample_005_g03", "name": "Grandma Lakshmi", "adults": 1, "kids": 0, "count": 1, "rsvp": "invited"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_005_t01", "text": "Book homestay", "kind": "todo", "done": true},
+        {"id": "ev_sample_005_t02", "text": "Rent SUV for the drive", "kind": "todo", "done": true},
+        {"id": "ev_sample_005_t03", "text": "Pack rain gear", "kind": "todo", "done": false},
+        {"id": "ev_sample_005_t04", "text": "Coffee for the road", "kind": "buy", "done": true}
+      ]
+    },
+    {
+      "id": "ev_sample_006",
+      "title": "Neighbours' Onam potluck",
+      "date": "2025-08-31T12:30:00+05:30",
+      "allDay": false,
+      "category": "Gathering",
+      "repeat": "none",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Block C terrace",
+      "guests": [
+        {"id": "ev_sample_006_g01", "name": "Desai family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_13"},
+        {"id": "ev_sample_006_g02", "name": "Shetty family", "adults": 1, "kids": 0, "count": 1, "rsvp": "yes", "masterId": "mg_sample_14"},
+        {"id": "ev_sample_006_g03", "name": "Pillai family", "adults": 2, "kids": 2, "count": 4, "rsvp": "invited", "masterId": "mg_sample_15"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_006_t01", "text": "Sadya leaf plates", "kind": "buy", "done": true},
+        {"id": "ev_sample_006_t02", "text": "Collect payasam from Mrs. Pillai", "kind": "todo", "done": true}
+      ],
+      "menu": [
+        {"id": "ev_sample_006_m01", "item": "Pappadam", "course": "Starter", "note": ""},
+        {"id": "ev_sample_006_m02", "item": "Avial", "course": "Main", "note": ""},
+        {"id": "ev_sample_006_m03", "item": "Ada pradhaman", "course": "Dessert", "note": ""}
+      ]
+    },
+    {
+      "id": "ev_sample_007",
+      "title": "Christmas Eve at Grandma's",
+      "date": "2025-12-24T19:00:00+05:30",
+      "allDay": false,
+      "category": "Holiday",
+      "repeat": "none",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Grandma's house",
+      "venueAddress": "Malleshwaram, Bengaluru 560003",
+      "guests": [
+        {"id": "ev_sample_007_g01", "name": "Sharma family", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_01"},
+        {"id": "ev_sample_007_g02", "name": "Krishnan family", "adults": 2, "kids": 0, "count": 2, "rsvp": "yes", "masterId": "mg_sample_07"},
+        {"id": "ev_sample_007_g03", "name": "Grandma Lakshmi", "adults": 1, "kids": 0, "count": 1, "rsvp": "yes"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_007_t01", "text": "Buy candles", "kind": "buy", "done": true},
+        {"id": "ev_sample_007_t02", "text": "Carol sheets printed", "kind": "todo", "done": true}
+      ],
+      "menu": [
+        {"id": "ev_sample_007_m01", "item": "Roast chicken", "course": "Main", "note": ""},
+        {"id": "ev_sample_007_m02", "item": "Vegetable stew", "course": "Main", "note": ""},
+        {"id": "ev_sample_007_m03", "item": "Plum cake", "course": "Dessert", "note": ""}
+      ]
+    },
+    {
+      "id": "ev_sample_008",
+      "title": "Lakshmi & Venkat silver jubilee",
+      "date": "2026-01-17",
+      "allDay": true,
+      "category": "Anniversary",
+      "repeat": "none",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner"
+    },
+    {
+      "id": "ev_sample_009",
+      "title": "Kids' Annual Day (school)",
+      "date": "2026-02-13T10:00:00+05:30",
+      "allDay": false,
+      "category": "Event",
+      "repeat": "none",
+      "notes": "Costumes ready by 8 am",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Sunrise Public School auditorium",
+      "tasks": [
+        {"id": "ev_sample_009_t01", "text": "Costume for Ananya", "kind": "todo", "done": true},
+        {"id": "ev_sample_009_t02", "text": "Sweets for teachers", "kind": "buy", "done": false}
+      ]
+    },
+    {
+      "id": "ev_sample_010",
+      "title": "Date night",
+      "date": "2026-02-14T20:00:00+05:30",
+      "allDay": false,
+      "category": "General",
+      "repeat": "none",
+      "notes": "Reservation under Sharma, 8 pm",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "tasks": [
+        {"id": "ev_sample_010_t01", "text": "Book table", "kind": "todo", "done": true}
+      ]
+    },
+    {
+      "id": "ev_sample_011",
+      "title": "Holi colours party",
+      "date": "2026-03-04",
+      "allDay": true,
+      "category": "Party",
+      "repeat": "none",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Patel terrace",
+      "guests": [
+        {"id": "ev_sample_011_g01", "name": "Patel family", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_08"},
+        {"id": "ev_sample_011_g02", "name": "Singh family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_09"},
+        {"id": "ev_sample_011_g03", "name": "Mehta couple", "adults": 2, "kids": 0, "count": 2, "rsvp": "yes", "masterId": "mg_sample_10"},
+        {"id": "ev_sample_011_g04", "name": "Bhat family", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_12"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_011_t01", "text": "Organic colours", "kind": "buy", "done": true},
+        {"id": "ev_sample_011_t02", "text": "Water guns for the kids", "kind": "buy", "done": true},
+        {"id": "ev_sample_011_t03", "text": "Thandai and snacks", "kind": "todo", "done": true}
+      ],
+      "menu": [
+        {"id": "ev_sample_011_m01", "item": "Pakoras", "course": "Starter", "note": ""},
+        {"id": "ev_sample_011_m02", "item": "Gujiya", "course": "Dessert", "note": ""},
+        {"id": "ev_sample_011_m03", "item": "Thandai", "course": "Drinks", "note": ""},
+        {"id": "ev_sample_011_m04", "item": "Chaat counter", "course": "Side", "note": "Ask about nut-free options"}
+      ]
+    },
+    {
+      "id": "ev_sample_012",
+      "title": "Dad's 70th birthday lunch",
+      "date": "2026-04-11T13:00:00+05:30",
+      "allDay": false,
+      "category": "Birthday",
+      "repeat": "none",
+      "notes": "Cake at 3 pm, slideshow after lunch",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "The Garden Terrace",
+      "venueAddress": "Residency Road, Bengaluru 560025",
+      "venueLat": 12.9732,
+      "venueLng": 77.6066,
+      "mapUrl": "https://maps.google.com/?q=12.9732,77.6066",
+      "plan": "Timings\n12:30 pm  Family arrives, welcome drinks\n1:00 pm  Lunch served (buffet)\n2:15 pm  Speeches by Rahul and Mum, then a short toast\n3:00 pm  Cake and candles\n3:30 pm  Slideshow of photos from the last 40 years\n\nTo do before the day\nCheck the wheelchair ramp for Dad's friend Mr. Ahuja.\nSeat the UK cousins next to the window for the view.\nPrint 20 copies of the menu card for the elders.",
+      "hostName": "Priya Sharma",
+      "hostPhone": "+91 90000 30003",
+      "hostEmail": "priya.sharma@example.com",
+      "coHosts": [
+        {"id": "ev_sample_012_h01", "name": "Rahul Sharma", "phone": "+91 90000 30004"},
+        {"id": "ev_sample_012_h02", "name": "Meena Iyer", "phone": "+91 90000 30005"}
+      ],
+      "rsvpBy": "2026-04-01",
+      "inviteMessage": "Join us for Dad's 70th! Lunch, music and cake. Please let us know by 1 April.",
+      "guests": [
+        {"id": "ev_sample_012_g01", "name": "Sharma family", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_01"},
+        {"id": "ev_sample_012_g02", "name": "Iyer family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_02"},
+        {"id": "ev_sample_012_g03", "name": "Menon family", "adults": 2, "kids": 0, "count": 2, "rsvp": "yes", "masterId": "mg_sample_03"},
+        {"id": "ev_sample_012_g04", "name": "Reddy family", "adults": 3, "kids": 2, "count": 5, "rsvp": "yes", "masterId": "mg_sample_04"},
+        {"id": "ev_sample_012_g05", "name": "Krishnan family", "adults": 2, "kids": 0, "count": 2, "rsvp": "maybe", "masterId": "mg_sample_07"},
+        {"id": "ev_sample_012_g06", "name": "Clarke family (UK)", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_22"},
+        {"id": "ev_sample_012_g07", "name": "Harper family (UK)", "adults": 4, "kids": 0, "count": 4, "rsvp": "maybe", "masterId": "mg_sample_25"},
+        {"id": "ev_sample_012_g08", "name": "Chopra family", "adults": 2, "kids": 1, "count": 3, "rsvp": "no", "masterId": "mg_sample_17"},
+        {"id": "ev_sample_012_g09", "name": "Mr. Ahuja (Dad's colleague)", "adults": 1, "kids": 0, "count": 1, "rsvp": "yes"},
+        {"id": "ev_sample_012_g10", "name": "Dr. Kumar (family doctor)", "adults": 1, "kids": 0, "count": 1, "rsvp": "invited"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_012_t01", "text": "Confirm cake with Bake & Brew", "kind": "buy", "done": true},
+        {"id": "ev_sample_012_t02", "text": "Garland and flowers", "kind": "buy", "done": true},
+        {"id": "ev_sample_012_t03", "text": "Music playlist for lunch", "kind": "todo", "done": true},
+        {"id": "ev_sample_012_t04", "text": "Seating chart for 29", "kind": "todo", "done": true},
+        {"id": "ev_sample_012_t05", "text": "Photo slideshow", "kind": "todo", "done": false},
+        {"id": "ev_sample_012_t06", "text": "Gift: new reading glasses", "kind": "buy", "done": false},
+        {"id": "ev_sample_012_t07", "text": "Thank-you cards", "kind": "todo", "done": false}
+      ],
+      "menu": [
+        {"id": "ev_sample_012_m01", "item": "Paneer 65", "course": "Starter", "note": ""},
+        {"id": "ev_sample_012_m02", "item": "Chicken 65", "course": "Starter", "note": "Separate fried batch"},
+        {"id": "ev_sample_012_m03", "item": "Chicken biryani", "course": "Main", "note": ""},
+        {"id": "ev_sample_012_m04", "item": "Malai kofta", "course": "Main", "note": ""},
+        {"id": "ev_sample_012_m05", "item": "Appam with vegetable stew", "course": "Side", "note": ""},
+        {"id": "ev_sample_012_m06", "item": "Raita", "course": "Side", "note": ""},
+        {"id": "ev_sample_012_m07", "item": "Kheer", "course": "Dessert", "note": ""},
+        {"id": "ev_sample_012_m08", "item": "Cake from Bake & Brew", "course": "Dessert", "note": ""},
+        {"id": "ev_sample_012_m09", "item": "Fresh lime soda", "course": "Drinks", "note": ""}
+      ],
+      "caterers": [
+        {"id": "mc_sample_03", "name": "Tandoor Nights", "phone": "+91 90000 20003", "note": "North Indian, live counter"},
+        {"id": "mc_sample_04", "name": "Bake & Brew Co.", "phone": "+91 90000 20004", "note": "Cakes and desserts"},
+        {"id": "mc_sample_05", "name": "Pearl Caterers (Whitefield)", "phone": "+91 90000 20005", "note": "Budget-friendly buffet"}
+      ],
+      "catererId": "mc_sample_03"
+    },
+    {
+      "id": "ev_sample_013",
+      "title": "Lalbagh picnic",
+      "date": "2026-05-09",
+      "allDay": true,
+      "category": "Trip",
+      "repeat": "none",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner"
+    },
+    {
+      "id": "ev_sample_014",
+      "title": "Cousin's wedding reception",
+      "date": "2026-06-06T19:00:00+05:30",
+      "allDay": false,
+      "category": "Wedding",
+      "repeat": "none",
+      "notes": "Ethnic dress code",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Janardhana Hall",
+      "guests": [
+        {"id": "ev_sample_014_g01", "name": "Reddy family", "adults": 3, "kids": 2, "count": 5, "rsvp": "yes", "masterId": "mg_sample_04"},
+        {"id": "ev_sample_014_g02", "name": "Gowda family", "adults": 4, "kids": 1, "count": 5, "rsvp": "yes", "masterId": "mg_sample_06"},
+        {"id": "ev_sample_014_g03", "name": "Uncle Ramesh", "adults": 1, "kids": 0, "count": 1, "rsvp": "yes"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_014_t01", "text": "Gift envelope", "kind": "buy", "done": true},
+        {"id": "ev_sample_014_t02", "text": "Check ethnic outfits for kids", "kind": "todo", "done": true}
+      ],
+      "caterers": [
+        {"id": "mc_sample_03", "name": "Tandoor Nights", "phone": "+91 90000 20003", "note": "North Indian, live counter"}
+      ],
+      "catererId": "mc_sample_03"
+    },
+    {
+      "id": "ev_sample_015",
+      "title": "Work team dinner",
+      "date": "2026-07-17T20:00:00+05:30",
+      "allDay": false,
+      "category": "Event",
+      "repeat": "none",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Bistro on 100 Feet Road",
+      "guests": [
+        {"id": "ev_sample_015_g01", "name": "Chopra family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_17"},
+        {"id": "ev_sample_015_g02", "name": "Ravi Verma", "adults": 1, "kids": 0, "count": 1, "rsvp": "maybe", "masterId": "mg_sample_18"},
+        {"id": "ev_sample_015_g03", "name": "Naidu family", "adults": 2, "kids": 1, "count": 3, "rsvp": "invited", "masterId": "mg_sample_19"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_015_t01", "text": "Book table for 8", "kind": "todo", "done": true},
+        {"id": "ev_sample_015_t02", "text": "Split bill plan", "kind": "todo", "done": false}
+      ]
+    },
+    {
+      "id": "ev_sample_016",
+      "title": "Housewarming at the new flat",
+      "date": "2026-08-22T18:00:00+05:30",
+      "allDay": false,
+      "category": "Gathering",
+      "repeat": "none",
+      "notes": "Shoes off at the door",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Our new flat, Whitefield",
+      "venueAddress": "Block C, Sunrise Heights, Whitefield, Bengaluru 560066",
+      "venueLat": 12.9698,
+      "venueLng": 77.75,
+      "mapUrl": "https://maps.google.com/?q=12.9698,77.75",
+      "plan": "Evening plan\n6:00 pm  Guests arrive, flat tour and balcony drinks\n6:45 pm  Griha pravesam puja with the priest at 6:45 sharp\n7:15 pm  Starters on the balcony\n8:00 pm  Dinner in the living room, buffet on the dining table\n9:30 pm  Plant-gifting and photos\n10:00 pm  Chai, then goodbyes\n\nAfter the party\nCheck the lift for kids' bags. Drop the extra chairs back to the neighbours on Sunday.",
+      "hostName": "Kavya Menon",
+      "hostPhone": "+91 90000 30006",
+      "hostEmail": "kavya.menon@example.com",
+      "coHosts": [
+        {"id": "ev_sample_016_h01", "name": "Vikram Menon", "phone": "+91 90000 30007"}
+      ],
+      "rsvpBy": "2026-08-15",
+      "inviteMessage": "Housewarming at our new flat! Come see the balcony and eat with us. Please RSVP by 15 August.",
+      "guests": [
+        {"id": "ev_sample_016_g01", "name": "Kapoor family", "adults": 3, "kids": 1, "count": 4, "rsvp": "yes", "masterId": "mg_sample_11"},
+        {"id": "ev_sample_016_g02", "name": "Bhat family", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_12"},
+        {"id": "ev_sample_016_g03", "name": "Desai family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_13"},
+        {"id": "ev_sample_016_g04", "name": "Joshi family", "adults": 2, "kids": 0, "count": 2, "rsvp": "yes", "masterId": "mg_sample_16"},
+        {"id": "ev_sample_016_g05", "name": "Thomas family (St. Mark's)", "adults": 2, "kids": 2, "count": 4, "rsvp": "maybe", "masterId": "mg_sample_20"},
+        {"id": "ev_sample_016_g06", "name": "D'Souza family", "adults": 2, "kids": 1, "count": 3, "rsvp": "no", "masterId": "mg_sample_21"},
+        {"id": "ev_sample_016_g07", "name": "Naidu family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_19"},
+        {"id": "ev_sample_016_g08", "name": "Chopra family", "adults": 2, "kids": 1, "count": 3, "rsvp": "invited", "masterId": "mg_sample_17"},
+        {"id": "ev_sample_016_g09", "name": "Ravi Verma", "adults": 1, "kids": 0, "count": 1, "rsvp": "yes", "masterId": "mg_sample_18"},
+        {"id": "ev_sample_016_g10", "name": "Deepak (office friend)", "adults": 1, "kids": 0, "count": 1, "rsvp": "maybe"},
+        {"id": "ev_sample_016_g11", "name": "Mrs. Fernandes (neighbour)", "adults": 1, "kids": 0, "count": 1, "rsvp": "yes"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_016_t01", "text": "Get the flat blessed (puja)", "kind": "todo", "done": true},
+        {"id": "ev_sample_016_t02", "text": "Hire two extra helpers", "kind": "todo", "done": true},
+        {"id": "ev_sample_016_t03", "text": "Plants for the balcony", "kind": "buy", "done": true},
+        {"id": "ev_sample_016_t04", "text": "Name board for the door", "kind": "buy", "done": false},
+        {"id": "ev_sample_016_t05", "text": "Fairy lights for the balcony", "kind": "buy", "done": true},
+        {"id": "ev_sample_016_t06", "text": "Clear the store room", "kind": "todo", "done": true},
+        {"id": "ev_sample_016_t07", "text": "Soft drinks and water (30 bottles)", "kind": "buy", "done": false},
+        {"id": "ev_sample_016_t08", "text": "Parking note for society gate", "kind": "todo", "done": true}
+      ],
+      "menu": [
+        {"id": "ev_sample_016_m01", "item": "Vegetable cutlets", "course": "Starter", "note": ""},
+        {"id": "ev_sample_016_m02", "item": "Chilli paneer", "course": "Starter", "note": ""},
+        {"id": "ev_sample_016_m03", "item": "Mushroom pepper fry", "course": "Starter", "note": "Vegan on request"},
+        {"id": "ev_sample_016_m04", "item": "Veg pulao", "course": "Main", "note": ""},
+        {"id": "ev_sample_016_m05", "item": "Chicken curry", "course": "Main", "note": ""},
+        {"id": "ev_sample_016_m06", "item": "Chapati", "course": "Main", "note": ""},
+        {"id": "ev_sample_016_m07", "item": "Sambar", "course": "Side", "note": ""},
+        {"id": "ev_sample_016_m08", "item": "Curd rice", "course": "Side", "note": ""},
+        {"id": "ev_sample_016_m09", "item": "Payasam", "course": "Dessert", "note": ""},
+        {"id": "ev_sample_016_m10", "item": "Lemonade", "course": "Drinks", "note": ""}
+      ],
+      "caterers": [
+        {"id": "mc_sample_05", "name": "Pearl Caterers (Whitefield)", "phone": "+91 90000 20005", "note": "Budget-friendly buffet"},
+        {"id": "mc_sample_02", "name": "Amma's Kitchen", "phone": "+91 90000 20002", "note": "South Indian tiffin and meals"}
+      ],
+      "catererId": "mc_sample_05"
+    },
+    {
+      "id": "ev_sample_017",
+      "title": "Church harvest festival",
+      "date": "2026-10-04T10:30:00+05:30",
+      "allDay": false,
+      "category": "Church",
+      "repeat": "none",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "St. Mark's Church Hall",
+      "venueAddress": "Cathedral Road, Bengaluru 560001",
+      "guests": [
+        {"id": "ev_sample_017_g01", "name": "Thomas family (St. Mark's)", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_20"},
+        {"id": "ev_sample_017_g02", "name": "D'Souza family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_21"},
+        {"id": "ev_sample_017_g03", "name": "Choir members", "adults": 8, "kids": 0, "count": 8, "rsvp": "yes"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_017_t01", "text": "Produce stall list", "kind": "todo", "done": false},
+        {"id": "ev_sample_017_t02", "text": "Buy fruit for stalls", "kind": "buy", "done": true}
+      ]
+    },
+    {
+      "id": "ev_sample_018",
+      "title": "Halloween party for kids",
+      "date": "2026-10-31T17:00:00+05:30",
+      "allDay": false,
+      "category": "Party",
+      "repeat": "none",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Desai terrace",
+      "guests": [
+        {"id": "ev_sample_018_g01", "name": "Singh family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_09"},
+        {"id": "ev_sample_018_g02", "name": "Desai family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_13"},
+        {"id": "ev_sample_018_g03", "name": "Pillai family", "adults": 2, "kids": 2, "count": 4, "rsvp": "no", "masterId": "mg_sample_15"},
+        {"id": "ev_sample_018_g04", "name": "Aarav (friend)", "adults": 0, "kids": 1, "count": 1, "rsvp": "yes"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_018_t01", "text": "Pumpkins (3)", "kind": "buy", "done": true},
+        {"id": "ev_sample_018_t02", "text": "Spooky playlist", "kind": "todo", "done": false}
+      ],
+      "menu": [
+        {"id": "ev_sample_018_m01", "item": "Cupcakes", "course": "Dessert", "note": ""},
+        {"id": "ev_sample_018_m02", "item": "Witches' brew (juice)", "course": "Drinks", "note": ""}
+      ]
+    },
+    {
+      "id": "ev_sample_019",
+      "title": "New Year's Eve dinner",
+      "date": "2026-12-31T20:00:00+05:30",
+      "allDay": false,
+      "category": "Party",
+      "repeat": "none",
+      "notes": "Lucky draw at midnight",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Rao Terrace, Jayanagar",
+      "venueAddress": "18, 9th Main, Jayanagar 4th Block, Bengaluru 560011",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Jayanagar+Bengaluru",
+      "plan": "Run of show\n6:30 pm  Early guests welcome, terrace open\n7:30 pm  Welcome drinks and mocktails\n8:00 pm  Starters from the counter (Tandoor Nights team)\n8:45 pm  Music and dance for the kids and grown-ups\n10:30 pm  Dinner buffet, veg and non-veg counters open\n11:45 pm  Countdown and cake\n12:10 am  Sparklers in the garden, supervised by adults\n12:30 am  Lucky draw and goodbyes\n\nRoles\nArjun: sound system and playlist\nSanjay: drinks and ice (confirm by 28 December)\nDivya: kids' corner and games\nAnanya and her school friends: decorations from 4 pm\n\nSafety and comfort\nKeep the sparkler box away from the kids' tables. Outdoor heaters on the terrace need clear space around them. Two fire extinguishers stay by the kitchen door.\n\nFood and headcount\nThe caterer needs the final headcount by 28 December. Plan for 36 people even though 32 are confirmed, because two families usually bring extra guests. Vegetarian plates are labelled green and non-veg plates red. Keep one table free for late arrivals.\n\nBackup plan\nIf it rains, move the music indoors and serve dinner from the dining room. Check the power backup and the generator fuel the day before.",
+      "hostName": "Arjun Rao",
+      "hostPhone": "+91 90000 30002",
+      "hostEmail": "arjun.rao@example.com",
+      "coHosts": [
+        {"id": "ev_sample_019_h01", "name": "Sanjay Singh", "phone": "+91 90000 30011"},
+        {"id": "ev_sample_019_h02", "name": "Divya Patel", "phone": "+91 90000 30012"}
+      ],
+      "rsvpBy": "2026-12-15",
+      "inviteMessage": "New Year's Eve on the terrace! Music, food and a midnight countdown. Please RSVP by 15 December.",
+      "guests": [
+        {"id": "ev_sample_019_g01", "name": "Sharma family", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_01"},
+        {"id": "ev_sample_019_g02", "name": "Iyer family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_02"},
+        {"id": "ev_sample_019_g03", "name": "Menon family", "adults": 2, "kids": 0, "count": 2, "rsvp": "yes", "masterId": "mg_sample_03"},
+        {"id": "ev_sample_019_g04", "name": "Patel family", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_08"},
+        {"id": "ev_sample_019_g05", "name": "Singh family", "adults": 2, "kids": 1, "count": 3, "rsvp": "maybe", "masterId": "mg_sample_09"},
+        {"id": "ev_sample_019_g06", "name": "Mehta couple", "adults": 2, "kids": 0, "count": 2, "rsvp": "yes", "masterId": "mg_sample_10"},
+        {"id": "ev_sample_019_g07", "name": "Bhat family", "adults": 2, "kids": 2, "count": 4, "rsvp": "invited", "masterId": "mg_sample_12"},
+        {"id": "ev_sample_019_g08", "name": "Desai family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_13"},
+        {"id": "ev_sample_019_g09", "name": "Thompson family (UK)", "adults": 2, "kids": 0, "count": 2, "rsvp": "yes", "masterId": "mg_sample_23"},
+        {"id": "ev_sample_019_g10", "name": "Walsh family (UK)", "adults": 2, "kids": 1, "count": 3, "rsvp": "invited", "masterId": "mg_sample_24"},
+        {"id": "ev_sample_019_g11", "name": "Ravi Verma", "adults": 1, "kids": 0, "count": 1, "rsvp": "maybe", "masterId": "mg_sample_18"},
+        {"id": "ev_sample_019_g12", "name": "Grandpa Venkat", "adults": 1, "kids": 0, "count": 1, "rsvp": "yes"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_019_t01", "text": "Confirm DJ or playlist for 9 pm", "kind": "todo", "done": false},
+        {"id": "ev_sample_019_t02", "text": "Sparklers (kids box)", "kind": "buy", "done": false},
+        {"id": "ev_sample_019_t03", "text": "Order cake for midnight", "kind": "buy", "done": true},
+        {"id": "ev_sample_019_t04", "text": "Set up outdoor heaters", "kind": "todo", "done": false},
+        {"id": "ev_sample_019_t05", "text": "Confirm caterer headcount (36)", "kind": "todo", "done": true},
+        {"id": "ev_sample_019_t06", "text": "Ice and soft drinks", "kind": "buy", "done": false},
+        {"id": "ev_sample_019_t07", "text": "Lucky draw prizes", "kind": "buy", "done": false},
+        {"id": "ev_sample_019_t08", "text": "Send final reminder to guests", "kind": "todo", "done": true}
+      ],
+      "menu": [
+        {"id": "ev_sample_019_m01", "item": "Hara bhara kebab", "course": "Starter", "note": ""},
+        {"id": "ev_sample_019_m02", "item": "Mini veg sliders", "course": "Starter", "note": ""},
+        {"id": "ev_sample_019_m03", "item": "Chicken 65", "course": "Starter", "note": ""},
+        {"id": "ev_sample_019_m04", "item": "Paneer butter masala", "course": "Main", "note": ""},
+        {"id": "ev_sample_019_m05", "item": "Hyderabadi chicken biryani", "course": "Main", "note": ""},
+        {"id": "ev_sample_019_m06", "item": "Veg biryani", "course": "Main", "note": ""},
+        {"id": "ev_sample_019_m07", "item": "Butter naan", "course": "Side", "note": ""},
+        {"id": "ev_sample_019_m08", "item": "Raita", "course": "Side", "note": ""},
+        {"id": "ev_sample_019_m09", "item": "Chocolate fondue", "course": "Dessert", "note": "Fruit and marshmallows"},
+        {"id": "ev_sample_019_m10", "item": "Gulab jamun", "course": "Dessert", "note": ""},
+        {"id": "ev_sample_019_m11", "item": "Mocktails", "course": "Drinks", "note": ""},
+        {"id": "ev_sample_019_m12", "item": "Sparkling grape juice", "course": "Drinks", "note": "Kids' glasses"}
+      ],
+      "caterers": [
+        {"id": "mc_sample_03", "name": "Tandoor Nights", "phone": "+91 90000 20003", "note": "North Indian, live counter"},
+        {"id": "mc_sample_05", "name": "Pearl Caterers (Whitefield)", "phone": "+91 90000 20005", "note": "Budget-friendly buffet"}
+      ],
+      "catererId": "mc_sample_03"
+    },
+    {
+      "id": "ev_sample_020",
+      "title": "Office Secret Santa",
+      "date": "2026-12-22",
+      "allDay": true,
+      "category": "Gathering",
+      "repeat": "none",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "guests": [
+        {"id": "ev_sample_020_g01", "name": "Chopra family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_17"},
+        {"id": "ev_sample_020_g02", "name": "Ravi Verma", "adults": 1, "kids": 0, "count": 1, "rsvp": "yes", "masterId": "mg_sample_18"},
+        {"id": "ev_sample_020_g03", "name": "Naidu family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_19"},
+        {"id": "ev_sample_020_g04", "name": "Team lead Sam", "adults": 1, "kids": 0, "count": 1, "rsvp": "invited"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_020_t01", "text": "Collect gift budget", "kind": "todo", "done": false},
+        {"id": "ev_sample_020_t02", "text": "Office tree decorations", "kind": "buy", "done": true}
+      ]
+    },
+    {
+      "id": "ev_sample_021",
+      "title": "Pay caterer deposit",
+      "date": "2026-12-22",
+      "allDay": true,
+      "category": "Deadline",
+      "repeat": "none",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner"
+    },
+    {
+      "id": "ev_sample_022",
+      "title": "Carol singing at St. Mark's",
+      "date": "2026-12-23",
+      "allDay": true,
+      "category": "Church",
+      "repeat": "none",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "St. Mark's Church",
+      "guests": [
+        {"id": "ev_sample_022_g01", "name": "Thomas family (St. Mark's)", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_20"},
+        {"id": "ev_sample_022_g02", "name": "D'Souza family", "adults": 2, "kids": 1, "count": 3, "rsvp": "invited", "masterId": "mg_sample_21"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_022_t01", "text": "Rehearsal sheet", "kind": "todo", "done": true}
+      ]
+    },
+    {
+      "id": "ev_sample_023",
+      "title": "Christmas lunch at ours",
+      "date": "2026-12-25T12:30:00+05:30",
+      "allDay": false,
+      "category": "Holiday",
+      "repeat": "none",
+      "notes": "Vegetarian and non-veg tables",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Home",
+      "guests": [
+        {"id": "ev_sample_023_g01", "name": "Sharma family", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_01"},
+        {"id": "ev_sample_023_g02", "name": "Iyer family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_02"},
+        {"id": "ev_sample_023_g03", "name": "Menon family", "adults": 2, "kids": 0, "count": 2, "rsvp": "maybe", "masterId": "mg_sample_03"},
+        {"id": "ev_sample_023_g04", "name": "Krishnan family", "adults": 2, "kids": 0, "count": 2, "rsvp": "yes", "masterId": "mg_sample_07"},
+        {"id": "ev_sample_023_g05", "name": "Bhat family", "adults": 2, "kids": 2, "count": 4, "rsvp": "invited", "masterId": "mg_sample_12"},
+        {"id": "ev_sample_023_g06", "name": "Grandma Lakshmi", "adults": 1, "kids": 0, "count": 1, "rsvp": "yes"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_023_t01", "text": "Pick up turkey", "kind": "todo", "done": false},
+        {"id": "ev_sample_023_t02", "text": "Crackers", "kind": "buy", "done": false},
+        {"id": "ev_sample_023_t03", "text": "Table decorations", "kind": "todo", "done": true}
+      ],
+      "menu": [
+        {"id": "ev_sample_023_m01", "item": "Roast turkey", "course": "Main", "note": ""},
+        {"id": "ev_sample_023_m02", "item": "Paneer roast", "course": "Main", "note": ""},
+        {"id": "ev_sample_023_m03", "item": "Mashed potatoes", "course": "Side", "note": ""},
+        {"id": "ev_sample_023_m04", "item": "Christmas pudding", "course": "Dessert", "note": ""},
+        {"id": "ev_sample_023_m05", "item": "Mulled juice", "course": "Drinks", "note": ""}
+      ]
+    },
+    {
+      "id": "ev_sample_024",
+      "title": "Wedding gift shopping",
+      "date": "2026-12-28",
+      "allDay": true,
+      "category": "Deadline",
+      "repeat": "none",
+      "notes": "Gift for the Naidu cousin's wedding. Buy by this date.",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "tasks": [
+        {"id": "ev_sample_024_t01", "text": "Choose gift (silver tray)", "kind": "buy", "done": false},
+        {"id": "ev_sample_024_t02", "text": "Card and envelope", "kind": "buy", "done": false}
+      ]
+    },
+    {
+      "id": "ev_sample_025",
+      "title": "Ravi & Kavya's engagement",
+      "date": "2027-01-23T18:30:00+05:30",
+      "allDay": false,
+      "category": "Wedding",
+      "repeat": "none",
+      "notes": "Festive colours, please",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Kavya's parents' home, Jayanagar",
+      "venueAddress": "42, 7th Cross, Jayanagar 3rd Block, Bengaluru 560011",
+      "venueLat": 12.925,
+      "venueLng": 77.5938,
+      "plan": "Evening plan\n6:30 pm  Guests arrive, welcome drinks on the lawn\n7:00 pm  Ring ceremony in the living room\n7:45 pm  Family speeches (Sunil, then Kavya's father)\n8:15 pm  Music and a short dance by the cousins\n9:00 pm  Dinner, veg and non-veg counters\n10:00 pm  Photos and sweets\n\nJobs\nUsha: guest list and name tags\nHarish: music and the sound check at 5 pm\nCaterer: stage is decorated by 6 pm, buffet served at 9 pm\n\nReminders\nConfirm the photographer by 15 January. Keep the ring tray safe with the family elders until the ceremony starts.",
+      "hostName": "Sunil Naidu",
+      "hostPhone": "+91 90000 30008",
+      "hostEmail": "sunil.naidu@example.com",
+      "coHosts": [
+        {"id": "ev_sample_025_h01", "name": "Usha Naidu", "phone": "+91 90000 30013"},
+        {"id": "ev_sample_025_h02", "name": "Harish Menon", "phone": "+91 90000 30014"}
+      ],
+      "rsvpBy": "2027-01-10",
+      "inviteMessage": "Ravi and Kavya are getting engaged! Please join us for an evening of music, food and blessings.",
+      "guests": [
+        {"id": "ev_sample_025_g01", "name": "Naidu family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_19"},
+        {"id": "ev_sample_025_g02", "name": "Sharma family", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_01"},
+        {"id": "ev_sample_025_g03", "name": "Iyer family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_02"},
+        {"id": "ev_sample_025_g04", "name": "Reddy family", "adults": 3, "kids": 2, "count": 5, "rsvp": "yes", "masterId": "mg_sample_04"},
+        {"id": "ev_sample_025_g05", "name": "Gowda family", "adults": 4, "kids": 1, "count": 5, "rsvp": "yes", "masterId": "mg_sample_06"},
+        {"id": "ev_sample_025_g06", "name": "Krishnan family", "adults": 2, "kids": 0, "count": 2, "rsvp": "invited", "masterId": "mg_sample_07"},
+        {"id": "ev_sample_025_g07", "name": "Kapoor family", "adults": 3, "kids": 1, "count": 4, "rsvp": "maybe", "masterId": "mg_sample_11"},
+        {"id": "ev_sample_025_g08", "name": "Pillai family", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_15"},
+        {"id": "ev_sample_025_g09", "name": "Clarke family (UK)", "adults": 2, "kids": 2, "count": 4, "rsvp": "invited", "masterId": "mg_sample_22"},
+        {"id": "ev_sample_025_g10", "name": "Chopra family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_17"},
+        {"id": "ev_sample_025_g11", "name": "Aunt Lata", "adults": 1, "kids": 0, "count": 1, "rsvp": "yes"},
+        {"id": "ev_sample_025_g12", "name": "Cousin Deepa", "adults": 1, "kids": 0, "count": 1, "rsvp": "invited"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_025_t01", "text": "Book banquet hall for 40", "kind": "todo", "done": true},
+        {"id": "ev_sample_025_t02", "text": "Ring and tray", "kind": "buy", "done": true},
+        {"id": "ev_sample_025_t03", "text": "Mehendi artist", "kind": "todo", "done": false},
+        {"id": "ev_sample_025_t04", "text": "Flowers for the stage", "kind": "buy", "done": false},
+        {"id": "ev_sample_025_t05", "text": "Printed invitations", "kind": "buy", "done": true},
+        {"id": "ev_sample_025_t06", "text": "Return gifts", "kind": "buy", "done": false},
+        {"id": "ev_sample_025_t07", "text": "Photographer confirmation", "kind": "todo", "done": false}
+      ],
+      "menu": [
+        {"id": "ev_sample_025_m01", "item": "Paneer tikka", "course": "Starter", "note": ""},
+        {"id": "ev_sample_025_m02", "item": "Veg manchurian", "course": "Starter", "note": ""},
+        {"id": "ev_sample_025_m03", "item": "Dum biryani", "course": "Main", "note": "Veg and chicken"},
+        {"id": "ev_sample_025_m04", "item": "Butter naan", "course": "Main", "note": ""},
+        {"id": "ev_sample_025_m05", "item": "Sambhar", "course": "Side", "note": ""},
+        {"id": "ev_sample_025_m06", "item": "Shrikhand", "course": "Dessert", "note": ""},
+        {"id": "ev_sample_025_m07", "item": "Gulab jamun", "course": "Dessert", "note": ""},
+        {"id": "ev_sample_025_m08", "item": "Filter coffee", "course": "Drinks", "note": ""},
+        {"id": "ev_sample_025_m09", "item": "Betel leaves (paan)", "course": "Other", "note": "After dinner"}
+      ],
+      "caterers": [
+        {"id": "mc_sample_02", "name": "Amma's Kitchen", "phone": "+91 90000 20002", "note": "South Indian tiffin and meals"},
+        {"id": "mc_sample_05", "name": "Pearl Caterers (Whitefield)", "phone": "+91 90000 20005", "note": "Budget-friendly buffet"}
+      ],
+      "catererId": "mc_sample_02"
+    },
+    {
+      "id": "ev_sample_026",
+      "title": "Team offsite: Coorg",
+      "date": "2027-01-08",
+      "allDay": true,
+      "category": "Trip",
+      "repeat": "none",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Coorg resort",
+      "guests": [
+        {"id": "ev_sample_026_g01", "name": "Sam (team lead)", "adults": 1, "kids": 0, "count": 1, "rsvp": "yes"},
+        {"id": "ev_sample_026_g02", "name": "Priya (HR)", "adults": 1, "kids": 0, "count": 1, "rsvp": "yes"},
+        {"id": "ev_sample_026_g03", "name": "Vikram", "adults": 1, "kids": 0, "count": 1, "rsvp": "maybe"},
+        {"id": "ev_sample_026_g04", "name": "Deepa", "adults": 1, "kids": 0, "count": 1, "rsvp": "invited"},
+        {"id": "ev_sample_026_g05", "name": "Sanjay", "adults": 1, "kids": 0, "count": 1, "rsvp": "invited"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_026_t01", "text": "Confirm homestay", "kind": "todo", "done": false},
+        {"id": "ev_sample_026_t02", "text": "Icebreaker games", "kind": "todo", "done": false},
+        {"id": "ev_sample_026_t03", "text": "Transport from Bengaluru", "kind": "buy", "done": true}
+      ]
+    },
+    {
+      "id": "ev_sample_027",
+      "title": "Team coffee catch-up",
+      "date": "2027-01-05T10:00:00+05:30",
+      "allDay": false,
+      "category": "Event",
+      "repeat": "none",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Corner cafe, Indiranagar",
+      "guests": [
+        {"id": "ev_sample_027_g01", "name": "Chopra family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_17"},
+        {"id": "ev_sample_027_g02", "name": "Naidu family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_19"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_027_t01", "text": "Agenda for the quarter", "kind": "todo", "done": true}
+      ]
+    },
+    {
+      "id": "ev_sample_028",
+      "title": "Sharma family reunion 2027: Bangalore to Mysuru road trip with cousins from Pune",
+      "date": "2027-02-20",
+      "allDay": true,
+      "category": "Family",
+      "repeat": "none",
+      "notes": "Two nights. Bring a light jacket for the evenings.",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Chamundi Hill Resort",
+      "venueAddress": "Chamundi Hill Road, Mysuru 570010",
+      "venueLat": 12.2753,
+      "venueLng": 76.6698,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=12.2753,76.6698",
+      "plan": "Itinerary\nDay 1: Arrive by noon, lunch at the resort, welcome game for the cousins in the afternoon. Bonfire and music in the evening.\nDay 2: Early walk up Chamundi Hill, breakfast, group photo at 10 am. Free time for the pool and board games after lunch.\nDay 3: Check out by 11 am and drive back.\n\nPeople\nRakesh: bookings and payments\nAnita: food and the kids' activities\nPune family: travel timings to be shared by 1 February",
+      "hostName": "Rakesh Sharma",
+      "hostPhone": "+91 90000 30009",
+      "hostEmail": "rakesh.sharma@example.com",
+      "coHosts": [
+        {"id": "ev_sample_028_h01", "name": "Anita Sharma", "phone": "+91 90000 30015"}
+      ],
+      "rsvpBy": "2027-02-01",
+      "inviteMessage": "Sharma family reunion 2027. Two nights in Mysuru: food, games and a bonfire. Please confirm by 1 February.",
+      "guests": [
+        {"id": "ev_sample_028_g01", "name": "Sharma family", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_01"},
+        {"id": "ev_sample_028_g02", "name": "Menon family", "adults": 2, "kids": 0, "count": 2, "rsvp": "yes", "masterId": "mg_sample_03"},
+        {"id": "ev_sample_028_g03", "name": "Krishnan family", "adults": 2, "kids": 0, "count": 2, "rsvp": "yes", "masterId": "mg_sample_07"},
+        {"id": "ev_sample_028_g04", "name": "Reddy family", "adults": 3, "kids": 2, "count": 5, "rsvp": "maybe", "masterId": "mg_sample_04"},
+        {"id": "ev_sample_028_g05", "name": "Nair family (Uncle Suresh)", "adults": 2, "kids": 2, "count": 4, "rsvp": "invited", "masterId": "mg_sample_05"},
+        {"id": "ev_sample_028_g06", "name": "Harper family (UK)", "adults": 4, "kids": 0, "count": 4, "rsvp": "invited", "masterId": "mg_sample_25"},
+        {"id": "ev_sample_028_g07", "name": "Clarke family (UK)", "adults": 2, "kids": 2, "count": 4, "rsvp": "invited", "masterId": "mg_sample_22"},
+        {"id": "ev_sample_028_g08", "name": "Thompson family (UK)", "adults": 2, "kids": 0, "count": 2, "rsvp": "maybe", "masterId": "mg_sample_23"},
+        {"id": "ev_sample_028_g09", "name": "Rohit (Pune)", "adults": 1, "kids": 0, "count": 1, "rsvp": "yes"},
+        {"id": "ev_sample_028_g10", "name": "Cousin Deepa", "adults": 1, "kids": 0, "count": 1, "rsvp": "yes"},
+        {"id": "ev_sample_028_g11", "name": "Uncle Ramesh", "adults": 1, "kids": 0, "count": 1, "rsvp": "invited"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_028_t01", "text": "Book 6 rooms", "kind": "todo", "done": true},
+        {"id": "ev_sample_028_t02", "text": "Bus from Mysuru station", "kind": "todo", "done": false},
+        {"id": "ev_sample_028_t03", "text": "Group photo t-shirts", "kind": "buy", "done": false},
+        {"id": "ev_sample_028_t04", "text": "Bonfire and music", "kind": "todo", "done": false},
+        {"id": "ev_sample_028_t05", "text": "Share itinerary on WhatsApp", "kind": "todo", "done": true},
+        {"id": "ev_sample_028_t06", "text": "Medicine kit for elders", "kind": "buy", "done": false}
+      ],
+      "menu": [
+        {"id": "ev_sample_028_m01", "item": "Idli and vada", "course": "Starter", "note": ""},
+        {"id": "ev_sample_028_m02", "item": "Masala dosa", "course": "Main", "note": ""},
+        {"id": "ev_sample_028_m03", "item": "Bisibele bath", "course": "Main", "note": ""},
+        {"id": "ev_sample_028_m04", "item": "Chapati and kurma", "course": "Main", "note": ""},
+        {"id": "ev_sample_028_m05", "item": "Chutney trio", "course": "Side", "note": ""},
+        {"id": "ev_sample_028_m06", "item": "Mysore pak", "course": "Dessert", "note": ""},
+        {"id": "ev_sample_028_m07", "item": "Payasam", "course": "Dessert", "note": ""},
+        {"id": "ev_sample_028_m08", "item": "Filter coffee and buttermilk", "course": "Drinks", "note": ""}
+      ],
+      "caterers": [
+        {"id": "mc_sample_02", "name": "Amma's Kitchen", "phone": "+91 90000 20002", "note": "South Indian tiffin and meals"},
+        {"id": "mc_sample_01", "name": "Spice Route Catering", "phone": "+91 90000 20001", "note": "Veg and non-veg, minimum 40 plates"}
+      ],
+      "catererId": "mc_sample_02"
+    },
+    {
+      "id": "ev_sample_029",
+      "title": "Pongal lunch at Iyer home",
+      "date": "2027-01-14",
+      "allDay": true,
+      "category": "Holiday",
+      "repeat": "none",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Iyer home",
+      "guests": [
+        {"id": "ev_sample_029_g01", "name": "Iyer family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_02"},
+        {"id": "ev_sample_029_g02", "name": "Menon family", "adults": 2, "kids": 0, "count": 2, "rsvp": "yes", "masterId": "mg_sample_03"},
+        {"id": "ev_sample_029_g03", "name": "Krishnan family", "adults": 2, "kids": 0, "count": 2, "rsvp": "invited", "masterId": "mg_sample_07"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_029_t01", "text": "Buy jaggery and ghee", "kind": "buy", "done": false}
+      ],
+      "menu": [
+        {"id": "ev_sample_029_m01", "item": "Medu vada", "course": "Starter", "note": ""},
+        {"id": "ev_sample_029_m02", "item": "Ven pongal", "course": "Main", "note": ""},
+        {"id": "ev_sample_029_m03", "item": "Sakkarai pongal", "course": "Dessert", "note": ""}
+      ]
+    },
+    {
+      "id": "ev_sample_030",
+      "title": "Republic Day flag hoisting",
+      "date": "2027-01-26",
+      "allDay": true,
+      "category": "Event",
+      "repeat": "none",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner"
+    },
+    {
+      "id": "ev_sample_031",
+      "title": "Ananya's sleepover party 🎉 (friends)",
+      "date": "2027-03-06T17:00:00+05:30",
+      "allDay": false,
+      "category": "Party",
+      "repeat": "none",
+      "notes": "Pick-up 9 am on Sunday",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Rao home, Jayanagar",
+      "venueAddress": "18, 9th Main, Jayanagar 4th Block, Bengaluru 560011",
+      "plan": "Schedule\n5:00 pm  Arrivals, sleeping bags on the floor of the play room\n5:30 pm  Games: musical chairs, treasure hunt in the garden\n7:00 pm  Pizza and popcorn\n8:30 pm  Movie (kids vote on the list)\n10:00 pm  Lights out for the big kids, night lights for the rest\n7:30 am  Pancake breakfast\n9:00 am  Pick-ups",
+      "hostName": "Priya Rao",
+      "hostPhone": "+91 90000 30016",
+      "hostEmail": "priya.rao@example.com",
+      "coHosts": [
+        {"id": "ev_sample_031_h01", "name": "Arjun Rao", "phone": "+91 90000 30002"}
+      ],
+      "rsvpBy": "2027-02-27",
+      "inviteMessage": "Ananya's sleepover! Pyjamas, pillows and pizza. Pick-up 9 am Sunday.",
+      "guests": [
+        {"id": "ev_sample_031_g01", "name": "Sharma family", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_01"},
+        {"id": "ev_sample_031_g02", "name": "Iyer family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_02"},
+        {"id": "ev_sample_031_g03", "name": "Patel family", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_08"},
+        {"id": "ev_sample_031_g04", "name": "Singh family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_09"},
+        {"id": "ev_sample_031_g05", "name": "Desai family", "adults": 2, "kids": 1, "count": 3, "rsvp": "maybe", "masterId": "mg_sample_13"},
+        {"id": "ev_sample_031_g06", "name": "Pillai family", "adults": 2, "kids": 2, "count": 4, "rsvp": "invited", "masterId": "mg_sample_15"},
+        {"id": "ev_sample_031_g07", "name": "Joshi family", "adults": 2, "kids": 0, "count": 2, "rsvp": "no", "masterId": "mg_sample_16"},
+        {"id": "ev_sample_031_g08", "name": "Thomas family (St. Mark's)", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_20"},
+        {"id": "ev_sample_031_g09", "name": "D'Souza family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_21"},
+        {"id": "ev_sample_031_g10", "name": "Aarav (cousin's friend)", "adults": 0, "kids": 1, "count": 1, "rsvp": "yes"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_031_t01", "text": "Sleeping bags and mats", "kind": "buy", "done": false},
+        {"id": "ev_sample_031_t02", "text": "Pizza order for 10 kids", "kind": "buy", "done": false},
+        {"id": "ev_sample_031_t03", "text": "Movie list (kids vote)", "kind": "todo", "done": true},
+        {"id": "ev_sample_031_t04", "text": "Glow-in-the-dark games", "kind": "todo", "done": false},
+        {"id": "ev_sample_031_t05", "text": "Nut-free snacks", "kind": "buy", "done": false}
+      ],
+      "menu": [
+        {"id": "ev_sample_031_m01", "item": "Chips and dip", "course": "Starter", "note": ""},
+        {"id": "ev_sample_031_m02", "item": "Mini pizzas", "course": "Main", "note": "Veg only"},
+        {"id": "ev_sample_031_m03", "item": "Fruit platter", "course": "Side", "note": ""},
+        {"id": "ev_sample_031_m04", "item": "Cupcakes", "course": "Dessert", "note": "Check nut allergy first"},
+        {"id": "ev_sample_031_m05", "item": "Popcorn", "course": "Other", "note": ""},
+        {"id": "ev_sample_031_m06", "item": "Juice boxes", "course": "Drinks", "note": ""}
+      ],
+      "caterers": [
+        {"id": "mc_sample_04", "name": "Bake & Brew Co.", "phone": "+91 90000 20004", "note": "Cakes and desserts"}
+      ],
+      "catererId": "mc_sample_04"
+    },
+    {
+      "id": "ev_sample_032",
+      "title": "Church retreat",
+      "date": "2027-02-27",
+      "allDay": true,
+      "category": "Church",
+      "repeat": "none",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Retreat centre, Kanakapura Road",
+      "guests": [
+        {"id": "ev_sample_032_g01", "name": "Thomas family (St. Mark's)", "adults": 2, "kids": 2, "count": 4, "rsvp": "invited", "masterId": "mg_sample_20"},
+        {"id": "ev_sample_032_g02", "name": "D'Souza family", "adults": 2, "kids": 1, "count": 3, "rsvp": "invited", "masterId": "mg_sample_21"},
+        {"id": "ev_sample_032_g03", "name": "Pastor Jacob", "adults": 1, "kids": 0, "count": 1, "rsvp": "yes"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_032_t01", "text": "Pay retreat deposit", "kind": "buy", "done": false}
+      ]
+    },
+    {
+      "id": "ev_sample_033",
+      "title": "Cousin's wedding in Chennai",
+      "date": "2027-04-17",
+      "allDay": true,
+      "category": "Wedding",
+      "repeat": "none",
+      "notes": "Muhurtham at 9 am",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Sri Venkateswara Kalyana Mandapam",
+      "venueAddress": "T. Nagar, Chennai 600017",
+      "venueLat": 13.0418,
+      "venueLng": 80.2341,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=13.0418,80.2341",
+      "plan": "Travel\nTrain from Bengaluru (Shatabdi) on 16 April, back on 18 April.\nSix rooms at the hotel near the hall.\n\nFunctions\n16 April: Reception dinner\n17 April: Muhurtham at 9 am, lunch for all guests\n18 April: Family breakfast, then departure\n\nWho is doing what\nLakshmi: saree and dhoti list\nRamesh: car hire in Chennai\nKids: outfits and gift list",
+      "hostName": "Lakshmi Iyer",
+      "hostPhone": "+91 90000 30010",
+      "hostEmail": "lakshmi.iyer@example.com",
+      "coHosts": [],
+      "rsvpBy": "2027-03-20",
+      "inviteMessage": "Our cousin's wedding in Chennai. Please let us know by 20 March so we can book rooms.",
+      "guests": [
+        {"id": "ev_sample_033_g01", "name": "Iyer family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_02"},
+        {"id": "ev_sample_033_g02", "name": "Sharma family", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_01"},
+        {"id": "ev_sample_033_g03", "name": "Menon family", "adults": 2, "kids": 0, "count": 2, "rsvp": "yes", "masterId": "mg_sample_03"},
+        {"id": "ev_sample_033_g04", "name": "Reddy family", "adults": 3, "kids": 2, "count": 5, "rsvp": "invited", "masterId": "mg_sample_04"},
+        {"id": "ev_sample_033_g05", "name": "Krishnan family", "adults": 2, "kids": 0, "count": 2, "rsvp": "yes", "masterId": "mg_sample_07"},
+        {"id": "ev_sample_033_g06", "name": "Gowda family", "adults": 4, "kids": 1, "count": 5, "rsvp": "maybe", "masterId": "mg_sample_06"},
+        {"id": "ev_sample_033_g07", "name": "Nair family (Uncle Suresh)", "adults": 2, "kids": 3, "count": 5, "rsvp": "yes", "masterId": "mg_sample_05"},
+        {"id": "ev_sample_033_g08", "name": "Chopra family", "adults": 2, "kids": 1, "count": 3, "rsvp": "invited", "masterId": "mg_sample_17"},
+        {"id": "ev_sample_033_g09", "name": "Naidu family", "adults": 2, "kids": 1, "count": 3, "rsvp": "no", "masterId": "mg_sample_19"},
+        {"id": "ev_sample_033_g10", "name": "Thomas family (St. Mark's)", "adults": 2, "kids": 2, "count": 4, "rsvp": "invited", "masterId": "mg_sample_20"},
+        {"id": "ev_sample_033_g11", "name": "Grandma Lakshmi", "adults": 1, "kids": 0, "count": 1, "rsvp": "yes"},
+        {"id": "ev_sample_033_g12", "name": "Uncle Ramesh", "adults": 1, "kids": 0, "count": 1, "rsvp": "invited"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_033_t01", "text": "Book rooms at the hotel", "kind": "todo", "done": true},
+        {"id": "ev_sample_033_t02", "text": "Sarees and dhotis for family", "kind": "buy", "done": true},
+        {"id": "ev_sample_033_t03", "text": "Gift: silver lamp", "kind": "buy", "done": false},
+        {"id": "ev_sample_033_t04", "text": "Car rental in Chennai", "kind": "todo", "done": false},
+        {"id": "ev_sample_033_t05", "text": "Confirm mehendi day", "kind": "todo", "done": false},
+        {"id": "ev_sample_033_t06", "text": "Train tickets (Shatabdi)", "kind": "todo", "done": true},
+        {"id": "ev_sample_033_t07", "text": "Sweets box from Mysore", "kind": "buy", "done": false},
+        {"id": "ev_sample_033_t08", "text": "Kids' outfits", "kind": "buy", "done": false},
+        {"id": "ev_sample_033_t09", "text": "Charge camera batteries", "kind": "todo", "done": true}
+      ],
+      "menu": [
+        {"id": "ev_sample_033_m01", "item": "Medu vada", "course": "Starter", "note": ""},
+        {"id": "ev_sample_033_m02", "item": "Vegetable kurma", "course": "Main", "note": ""},
+        {"id": "ev_sample_033_m03", "item": "Lemon rice", "course": "Main", "note": ""},
+        {"id": "ev_sample_033_m04", "item": "Appalam", "course": "Side", "note": ""},
+        {"id": "ev_sample_033_m05", "item": "Avial", "course": "Side", "note": ""},
+        {"id": "ev_sample_033_m06", "item": "Paal payasam", "course": "Dessert", "note": ""},
+        {"id": "ev_sample_033_m07", "item": "Mysore pak", "course": "Dessert", "note": ""},
+        {"id": "ev_sample_033_m08", "item": "Filter coffee", "course": "Drinks", "note": ""},
+        {"id": "ev_sample_033_m09", "item": "Banana leaf sadhya", "course": "Other", "note": "Served on the leaf"},
+        {"id": "ev_sample_033_m10", "item": "Betel leaves", "course": "Other", "note": ""}
+      ],
+      "caterers": [
+        {"id": "ev_sample_033_c01", "name": "Chennai Sadhya Caterers", "phone": "+91 90000 20007", "note": "Banana-leaf meals, 100+ plates"},
+        {"id": "mc_sample_05", "name": "Pearl Caterers (Whitefield)", "phone": "+91 90000 20005", "note": "Budget-friendly buffet"}
+      ],
+      "catererId": "ev_sample_033_c01"
+    },
+    {
+      "id": "ev_sample_034",
+      "title": "Kids' cricket tournament finals",
+      "date": "2027-05-08T09:00:00+05:30",
+      "allDay": false,
+      "category": "Event",
+      "repeat": "none",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Community ground, Jayanagar",
+      "guests": [
+        {"id": "ev_sample_034_g01", "name": "Singh family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_09"},
+        {"id": "ev_sample_034_g02", "name": "Bhat family", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_12"},
+        {"id": "ev_sample_034_g03", "name": "Pillai family", "adults": 2, "kids": 2, "count": 4, "rsvp": "maybe", "masterId": "mg_sample_15"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_034_t01", "text": "Scorecards", "kind": "todo", "done": false},
+        {"id": "ev_sample_034_t02", "text": "Sports drinks", "kind": "buy", "done": false}
+      ]
+    },
+    {
+      "id": "ev_sample_035",
+      "title": "Bangalore Flower Show trip",
+      "date": "2027-08-15",
+      "allDay": true,
+      "category": "Trip",
+      "repeat": "none",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner"
+    },
+    {
+      "id": "ev_sample_036",
+      "title": "Ganesh Chaturthi puja at home",
+      "date": "2027-09-10T10:00:00+05:30",
+      "allDay": false,
+      "category": "Holiday",
+      "repeat": "none",
+      "notes": "Modak and durva ready by 9 am",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Home",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Indiranagar+Bengaluru",
+      "plan": "Morning order\n8:00 am  Decorate the mandap and clean the idol stand\n9:30 am  Ganesh idol installed by the priest\n10:00 am  Puja and aarti\n11:00 am  Prasadam to the neighbours\n12:30 pm  Lunch (vegetarian only)\n\nShoes off at the door. Children can offer durva grass during the puja.",
+      "hostName": "Meena Iyer",
+      "hostPhone": "+91 90000 30005",
+      "hostEmail": "meena.iyer@example.com",
+      "coHosts": [],
+      "rsvpBy": "2027-09-03",
+      "inviteMessage": "Ganesh Chaturthi puja and lunch at our home. Please come by 10 am and let us know by 3 September.",
+      "guests": [
+        {"id": "ev_sample_036_g01", "name": "Sharma family", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_01"},
+        {"id": "ev_sample_036_g02", "name": "Iyer family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_02"},
+        {"id": "ev_sample_036_g03", "name": "Patel family", "adults": 2, "kids": 2, "count": 4, "rsvp": "invited", "masterId": "mg_sample_08"},
+        {"id": "ev_sample_036_g04", "name": "Pillai family", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_15"},
+        {"id": "ev_sample_036_g05", "name": "Bhat family", "adults": 2, "kids": 2, "count": 4, "rsvp": "maybe", "masterId": "mg_sample_12"},
+        {"id": "ev_sample_036_g06", "name": "Desai family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_13"},
+        {"id": "ev_sample_036_g07", "name": "Shetty family", "adults": 1, "kids": 0, "count": 1, "rsvp": "yes", "masterId": "mg_sample_14"},
+        {"id": "ev_sample_036_g08", "name": "Grandpa Venkat", "adults": 1, "kids": 0, "count": 1, "rsvp": "yes"},
+        {"id": "ev_sample_036_g09", "name": "Aunt Lata", "adults": 1, "kids": 0, "count": 1, "rsvp": "invited"},
+        {"id": "ev_sample_036_g10", "name": "Neighbours' kids", "adults": 0, "kids": 2, "count": 2, "rsvp": "yes"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_036_t01", "text": "Modak from Sweet House", "kind": "buy", "done": false},
+        {"id": "ev_sample_036_t02", "text": "Durva grass and flowers", "kind": "buy", "done": true},
+        {"id": "ev_sample_036_t03", "text": "Clean the mandap area", "kind": "todo", "done": false},
+        {"id": "ev_sample_036_t04", "text": "Book clay Ganesh idol", "kind": "todo", "done": true},
+        {"id": "ev_sample_036_t05", "text": "Prasadam packets", "kind": "buy", "done": false}
+      ],
+      "menu": [
+        {"id": "ev_sample_036_m01", "item": "Sundal", "course": "Starter", "note": ""},
+        {"id": "ev_sample_036_m02", "item": "Puliyogare", "course": "Main", "note": ""},
+        {"id": "ev_sample_036_m03", "item": "Rice and dal", "course": "Main", "note": ""},
+        {"id": "ev_sample_036_m04", "item": "Kosambari", "course": "Side", "note": ""},
+        {"id": "ev_sample_036_m05", "item": "Modak", "course": "Dessert", "note": ""},
+        {"id": "ev_sample_036_m06", "item": "Payasam", "course": "Dessert", "note": ""},
+        {"id": "ev_sample_036_m07", "item": "Panakam", "course": "Drinks", "note": ""},
+        {"id": "ev_sample_036_m08", "item": "Coconut chutney", "course": "Other", "note": ""}
+      ],
+      "caterers": [
+        {"id": "mc_sample_02", "name": "Amma's Kitchen", "phone": "+91 90000 20002", "note": "South Indian tiffin and meals"}
+      ],
+      "catererId": "mc_sample_02"
+    },
+    {
+      "id": "ev_sample_037",
+      "title": "Parents' 40th anniversary bash",
+      "date": "2027-10-02T18:00:00+05:30",
+      "allDay": false,
+      "category": "Anniversary",
+      "repeat": "none",
+      "notes": "Surprise slideshow at 8 pm",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Lakeside Banquet Hall",
+      "venueAddress": "Sarjapur Road, Bengaluru 560035",
+      "venueLat": 12.901,
+      "venueLng": 77.687,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=12.9010,77.6870",
+      "plan": "Programme\n6:00 pm  Guests arrive, welcome drinks\n6:30 pm  Cake cutting by Mum and Dad\n7:00 pm  Speeches from the children and grandchildren\n8:00 pm  Video montage of 40 years\n8:30 pm  Dinner, buffet on the lawn if it is dry\n10:00 pm  Music and goodbyes\n\nRoles\nPriya and Rahul: programme and speeches\nRakesh: venue and banquet contract\nUK cousins: montage clips to be sent by 15 September",
+      "hostName": "Rakesh Sharma",
+      "hostPhone": "+91 90000 30009",
+      "hostEmail": "rakesh.sharma@example.com",
+      "coHosts": [
+        {"id": "ev_sample_037_h01", "name": "Priya Sharma", "phone": "+91 90000 30003"},
+        {"id": "ev_sample_037_h02", "name": "Rahul Sharma", "phone": "+91 90000 30004"}
+      ],
+      "rsvpBy": "2027-09-15",
+      "inviteMessage": "Forty years together! Please join us to celebrate Mum and Dad's 40th anniversary. Dinner from 6 pm.",
+      "guests": [
+        {"id": "ev_sample_037_g01", "name": "Sharma family", "adults": 2, "kids": 2, "count": 4, "rsvp": "yes", "masterId": "mg_sample_01"},
+        {"id": "ev_sample_037_g02", "name": "Iyer family", "adults": 2, "kids": 1, "count": 3, "rsvp": "yes", "masterId": "mg_sample_02"},
+        {"id": "ev_sample_037_g03", "name": "Menon family", "adults": 2, "kids": 0, "count": 2, "rsvp": "yes", "masterId": "mg_sample_03"},
+        {"id": "ev_sample_037_g04", "name": "Reddy family", "adults": 3, "kids": 2, "count": 5, "rsvp": "yes", "masterId": "mg_sample_04"},
+        {"id": "ev_sample_037_g05", "name": "Nair family (Uncle Suresh)", "adults": 2, "kids": 3, "count": 5, "rsvp": "yes", "masterId": "mg_sample_05"},
+        {"id": "ev_sample_037_g06", "name": "Gowda family", "adults": 4, "kids": 1, "count": 5, "rsvp": "yes", "masterId": "mg_sample_06"},
+        {"id": "ev_sample_037_g07", "name": "Krishnan family", "adults": 2, "kids": 0, "count": 2, "rsvp": "maybe", "masterId": "mg_sample_07"},
+        {"id": "ev_sample_037_g08", "name": "Thompson family (UK)", "adults": 2, "kids": 0, "count": 2, "rsvp": "invited", "masterId": "mg_sample_23"},
+        {"id": "ev_sample_037_g09", "name": "Walsh family (UK)", "adults": 2, "kids": 1, "count": 3, "rsvp": "invited", "masterId": "mg_sample_24"},
+        {"id": "ev_sample_037_g10", "name": "College friends", "adults": 2, "kids": 0, "count": 2, "rsvp": "yes"},
+        {"id": "ev_sample_037_g11", "name": "Aunt Lata", "adults": 1, "kids": 0, "count": 1, "rsvp": "yes"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_037_t01", "text": "Book banquet hall", "kind": "todo", "done": true},
+        {"id": "ev_sample_037_t02", "text": "Invitation cards posted to UK relatives", "kind": "todo", "done": false},
+        {"id": "ev_sample_037_t03", "text": "Video montage of 40 years", "kind": "todo", "done": false},
+        {"id": "ev_sample_037_t04", "text": "Cake for 40 people", "kind": "buy", "done": false}
+      ],
+      "menu": [
+        {"id": "ev_sample_037_m01", "item": "Paneer tikka", "course": "Starter", "note": ""},
+        {"id": "ev_sample_037_m02", "item": "Chicken tikka", "course": "Starter", "note": ""},
+        {"id": "ev_sample_037_m03", "item": "Veg pulao", "course": "Main", "note": ""},
+        {"id": "ev_sample_037_m04", "item": "Chicken curry", "course": "Main", "note": ""},
+        {"id": "ev_sample_037_m05", "item": "Dal makhani", "course": "Main", "note": ""},
+        {"id": "ev_sample_037_m06", "item": "Butter naan", "course": "Side", "note": ""},
+        {"id": "ev_sample_037_m07", "item": "Kheer", "course": "Dessert", "note": ""},
+        {"id": "ev_sample_037_m08", "item": "Mocktails", "course": "Drinks", "note": ""}
+      ],
+      "caterers": [
+        {"id": "mc_sample_03", "name": "Tandoor Nights", "phone": "+91 90000 20003", "note": "North Indian, live counter"},
+        {"id": "mc_sample_01", "name": "Spice Route Catering", "phone": "+91 90000 20001", "note": "Veg and non-veg, minimum 40 plates"}
+      ],
+      "catererId": "mc_sample_01"
+    },
+    {
+      "id": "ev_sample_038",
+      "title": "Halloween party 2027 (kids)",
+      "date": "2027-10-30T17:00:00+05:30",
+      "allDay": false,
+      "category": "Party",
+      "repeat": "none",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Desai terrace",
+      "guests": [
+        {"id": "ev_sample_038_g01", "name": "Desai family", "adults": 2, "kids": 1, "count": 3, "rsvp": "invited", "masterId": "mg_sample_13"},
+        {"id": "ev_sample_038_g02", "name": "Cousins' kids", "adults": 0, "kids": 2, "count": 2, "rsvp": "yes"}
+      ],
+      "tasks": [
+        {"id": "ev_sample_038_t01", "text": "Pumpkins (3)", "kind": "buy", "done": false}
+      ]
+    },
+    {
+      "id": "ev_sample_039",
+      "title": "Children's Day picnic",
+      "date": "2027-11-14",
+      "allDay": true,
+      "category": "Event",
+      "repeat": "none",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner"
+    },
+    {
+      "id": "ev_sample_040",
+      "title": "Caterer tasting: Spice Route",
+      "date": "2027-11-20T11:00:00+05:30",
+      "allDay": false,
+      "category": "Event",
+      "repeat": "none",
+      "notes": "Taste the buffet before booking",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Spice Route Kitchen, Koramangala",
+      "tasks": [
+        {"id": "ev_sample_040_t01", "text": "Shortlist caterers after tasting", "kind": "todo", "done": false}
+      ],
+      "caterers": [
+        {"id": "mc_sample_01", "name": "Spice Route Catering", "phone": "+91 90000 20001", "note": "Veg and non-veg, minimum 40 plates"},
+        {"id": "mc_sample_03", "name": "Tandoor Nights", "phone": "+91 90000 20003", "note": "North Indian, live counter"}
+      ]
+    },
+    {
+      "id": "ev_sample_041",
+      "title": "Mum's birthday",
+      "date": "2024-03-14",
+      "allDay": true,
+      "category": "Birthday",
+      "repeat": "yearly",
+      "notes": "Cake from Bake & Brew",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner"
+    },
+    {
+      "id": "ev_sample_042",
+      "title": "Wedding anniversary",
+      "date": "2019-11-02",
+      "allDay": true,
+      "category": "Anniversary",
+      "repeat": "yearly",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner"
+    },
+    {
+      "id": "ev_sample_043",
+      "title": "Book club",
+      "date": "2026-01-08T19:30:00+05:30",
+      "allDay": false,
+      "category": "Gathering",
+      "repeat": "monthly",
+      "notes": "Next pick is in the group chat",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Rotating homes"
+    },
+    {
+      "id": "ev_sample_044",
+      "title": "Sunday family lunch",
+      "date": "2026-09-06T13:00:00+05:30",
+      "allDay": false,
+      "category": "Family",
+      "repeat": "weekly",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Home"
+    },
+    {
+      "id": "ev_sample_045",
+      "title": "Games night",
+      "date": "2026-12-04T20:00:00+05:30",
+      "allDay": false,
+      "category": "Gathering",
+      "repeat": "custom",
+      "repeatEvery": 2,
+      "repeatUnit": "week",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner",
+      "venue": "Rotating homes"
+    },
+    {
+      "id": "ev_sample_046",
+      "title": "Daily 30-minute walk",
+      "date": "2026-12-01",
+      "allDay": true,
+      "category": "General",
+      "repeat": "custom",
+      "repeatEvery": 1,
+      "repeatUnit": "day",
+      "notes": "Goal: 30-day streak",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "event-planner"
+    },
+    {
+      "id": "ev_sample_047",
+      "title": "Goa beach trip",
+      "date": "2026-03-28",
+      "allDay": true,
+      "category": "Trip",
+      "repeat": "none",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "countdown"
+    },
+    {
+      "id": "ev_sample_048",
+      "title": "Wimbledon final watch party",
+      "date": "2026-07-12T15:00:00+01:00",
+      "allDay": false,
+      "category": "Party",
+      "repeat": "none",
+      "notes": "Strawberries and cream",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "countdown"
+    },
+    {
+      "id": "ev_sample_049",
+      "title": "Cousin lands from London",
+      "date": "2027-02-03T14:20:00+05:30",
+      "allDay": false,
+      "category": "Trip",
+      "repeat": "none",
+      "notes": "Pick up at arrivals gate 3",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "countdown"
+    },
+    {
+      "id": "ev_sample_050",
+      "title": "Passport renewal due",
+      "date": "2027-05-30",
+      "allDay": true,
+      "category": "Deadline",
+      "repeat": "none",
+      "createdAt": "2026-12-22T09:00:00.000Z",
+      "updatedAt": "2026-12-22T09:00:00.000Z",
+      "source": "countdown"
+    }
+  ]
+}

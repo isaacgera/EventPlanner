@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Event Planner</title>
+  <meta name="description" content="Plan events with guests, to-dos, shopping and a menu, then share an invitation. Works offline, installs as an app, nothing leaves your device.">
+  <meta name="theme-color" content="#6a45d6">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="apple-mobile-web-app-title" content="Events">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // Set theme and palette before first paint to avoid a flash.
+    (function () {
+      var t = null, vars = null;
+      try { t = localStorage.getItem("ep_theme"); vars = JSON.parse(localStorage.getItem("ep_vars")); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+      if (vars && vars[t]) for (var k in vars[t]) document.documentElement.style.setProperty(k, vars[t][k]);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="app-header">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" width="32" height="32">
+      <h1>Event Planner</h1>
+      <span class="ver" id="verTag"></span>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="btnPalette" title="Personalise colours" aria-label="Personalise colours"></button>
+      <button type="button" class="icon-btn" id="btnTheme" title="Switch theme" aria-label="Switch theme"></button>
+      <div class="menu-wrap">
+        <button type="button" class="icon-btn" id="btnMenu" title="More options" aria-label="More options" aria-expanded="false" aria-controls="menu"></button>
+        <div class="menu" id="menu" hidden>
+          <button type="button" data-menu="master">Master lists</button>
+          <button type="button" data-menu="export">Export backup</button>
+          <button type="button" data-menu="import">Import backup</button>
+          <button type="button" data-menu="about">About</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="layout" data-pane="list" tabindex="-1">
+    <section class="pane list-pane" aria-label="Events">
+      <div class="list-head">
+        <div class="seg" role="group" aria-label="Show events">
+          <button type="button" data-action="filter" data-filter="upcoming" aria-pressed="true">Upcoming <span class="count" id="countUpcoming">0</span></button>
+          <button type="button" data-action="filter" data-filter="past" aria-pressed="false">Past <span class="count" id="countPast">0</span></button>
+        </div>
+        <button type="button" class="btn primary" id="btnNew">+ New event</button>
+      </div>
+      <div class="list-tools">
+        <div class="search">
+          <label for="search" class="sr-only">Search events</label>
+          <input id="search" type="search" placeholder="Search events" autocomplete="off" maxlength="60">
+        </div>
+        <div class="cat-wrap">
+          <label for="catFilter" class="sr-only">Filter by occasion</label>
+          <select id="catFilter"></select>
+        </div>
+      </div>
+      <div class="list-bar" id="listBar" hidden>
+        <div class="sort-wrap">
+          <label for="sortBy" class="sr-only">Sort events</label>
+          <select id="sortBy" title="Sort events">
+            <option value="soonest">Nearest first</option>
+            <option value="latest">Furthest first</option>
+            <option value="name">By name</option>
+            <option value="category">By occasion</option>
+          </select>
+        </div>
+        <label class="toggle" title="Group by occasion"><input type="checkbox" id="groupBy" aria-label="Group by occasion"> Group</label>
+        <nav class="pager" id="pager" aria-label="Event pages" hidden>
+          <button type="button" class="pager-btn" id="pagePrev" data-action="page" data-dir="-1" aria-label="Previous page" title="Previous page" aria-disabled="true">&#8249;</button>
+          <span class="pager-info" id="pagerInfo" role="status" aria-live="polite"></span>
+          <button type="button" class="pager-btn" id="pageNext" data-action="page" data-dir="1" aria-label="Next page" title="Next page" aria-disabled="true">&#8250;</button>
+        </nav>
+      </div>
+      <ul class="event-list" id="eventList"></ul>
+    </section>
+
+    <section class="pane detail-pane" id="detailPane" aria-label="Event details"></section>
+  </main>
+
+  <footer class="app-footer">Powered by Forjé &middot; &copy; 2026 Isaac A Gera</footer>
+
+  <nav class="bottom-nav" aria-label="Main">
+    <button type="button" class="nav-btn" data-nav="events" aria-current="page">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <span>Events</span>
+    </button>
+    <button type="button" class="nav-btn nav-add" data-nav="add" aria-label="Add event">
+      <span class="nav-add-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+      <span>Add</span>
+    </button>
+    <button type="button" class="nav-btn" data-nav="settings" aria-haspopup="dialog" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <dialog id="settingsSheet" class="sheet" aria-labelledby="settingsTitle">
+    <div class="grip" aria-hidden="true"></div>
+    <h2 id="settingsTitle">Settings</h2>
+    <h3>Data</h3>
+    <div class="sheet-group">
+      <button type="button" class="sheet-item" data-menu="export"><span>Export backup</span><span class="muted">Save events and master lists to a file</span></button>
+      <button type="button" class="sheet-item" data-menu="import"><span>Import backup</span><span class="muted">Merge a backup file into this device</span></button>
+    </div>
+    <h3>Personalise</h3>
+    <div class="sheet-group">
+      <button type="button" class="sheet-item" data-menu="palette"><span>Colours</span><span class="muted">Palette and custom colours</span></button>
+      <div class="sheet-item sheet-mode" role="group" aria-label="Light or dark mode">
+        <span>Mode</span>
+        <span class="mode-row">
+          <button type="button" class="btn" data-mode="light" aria-pressed="false">Light</button>
+          <button type="button" class="btn" data-mode="dark" aria-pressed="false">Dark</button>
+        </span>
+      </div>
+    </div>
+    <h3>Lists</h3>
+    <div class="sheet-group">
+      <button type="button" class="sheet-item" data-menu="master"><span>Master lists</span><span class="muted">Guests (families) and caterers</span></button>
+    </div>
+    <h3>App</h3>
+    <div class="sheet-group">
+      <button type="button" class="sheet-item" data-menu="about"><span>About</span><span class="muted" id="sheetVersion"></span></button>
+    </div>
+    <div class="dialog-actions"><button type="button" class="btn primary" id="btnCloseSettings">Close</button></div>
+  </dialog>
+
+  <dialog id="eventDialog" aria-labelledby="eventDialogTitle">
+    <form id="eventForm" novalidate>
+      <h2 id="eventDialogTitle">New event</h2>
+      <p class="hint"><span class="req" aria-hidden="true">*</span> Required</p>
+      <div class="field">
+        <label for="fTitle">Event name <span class="req" aria-hidden="true">*</span></label>
+        <input id="fTitle" name="title" type="text" maxlength="80" required autocomplete="off" placeholder="e.g. Anna's 40th birthday">
+      </div>
+      <div class="field-row stack-sm">
+        <div class="field">
+          <label for="fDate">Date <span class="req" aria-hidden="true">*</span></label>
+          <input id="fDate" name="date" type="date" required>
+        </div>
+        <div class="field">
+          <label for="fTime">Time <span class="opt">(optional)</span></label>
+          <input id="fTime" name="time" type="time">
+        </div>
+      </div>
+      <div class="field">
+        <label for="fCategory">Occasion</label>
+        <select id="fCategory" name="category"></select>
+      </div>
+      <div class="field" id="newCatWrap" hidden>
+        <label for="fNewCategory">New occasion name</label>
+        <input id="fNewCategory" name="newCategory" type="text" maxlength="30" autocomplete="off" placeholder="e.g. Family, Church, Work">
+      </div>
+      <div class="field">
+        <label for="fRepeat">Repeat</label>
+        <select id="fRepeat" name="repeat">
+          <option value="none">Does not repeat</option>
+          <option value="daily">Every day</option>
+          <option value="weekly">Every week</option>
+          <option value="monthly">Every month</option>
+          <option value="yearly">Every year</option>
+          <option value="custom">Custom...</option>
+        </select>
+      </div>
+      <div class="field-row" id="customRepeat" hidden>
+        <div class="field">
+          <label for="fEvery">Every</label>
+          <input id="fEvery" name="repeatEvery" type="number" min="1" max="999" value="2" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="fUnit">Unit</label>
+          <select id="fUnit" name="repeatUnit">
+            <option value="day">day(s)</option>
+            <option value="week">week(s)</option>
+            <option value="month">month(s)</option>
+            <option value="year">year(s)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fNotes">Short note <span class="opt">(max 140, shared with Countdown)</span></label>
+        <input id="fNotes" name="notes" type="text" maxlength="140" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="fPlan">Plan <span class="opt">(schedule, ideas, reminders)</span></label>
+        <textarea id="fPlan" name="plan" rows="4" maxlength="2000"></textarea>
+      </div>
+
+      <details class="form-section" id="secVenue">
+        <summary>Venue and map</summary>
+        <div class="field">
+          <label for="fVenue">Venue</label>
+          <input id="fVenue" name="venue" type="text" maxlength="120" autocomplete="off" placeholder="e.g. Community hall">
+        </div>
+        <div class="field">
+          <label for="fAddress">Address <span class="opt">(optional)</span></label>
+          <input id="fAddress" name="venueAddress" type="text" maxlength="200" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="fMap">Map link <span class="opt">(Google Maps link)</span></label>
+          <input id="fMap" name="map" type="text" maxlength="500" autocomplete="off" placeholder="https://maps.app.goo.gl/..." aria-describedby="mapHint">
+          <p class="hint" id="mapHint">In Google Maps, tap Share, then Copy link, and paste it here. The invitation gets a QR code guests can scan for directions. If you leave this empty, the address is used.</p>
+          <button type="button" class="btn" id="btnMyLocation">Use my current location</button>
+        </div>
+      </details>
+
+      <details class="form-section" id="secHost">
+        <summary>Host and co-hosts</summary>
+        <div class="field">
+          <label for="fHostName">Host name</label>
+          <input id="fHostName" name="hostName" type="text" maxlength="60" autocomplete="off">
+        </div>
+        <div class="field-row stack-sm">
+          <div class="field">
+            <label for="fHostPhone">Phone</label>
+            <input id="fHostPhone" name="hostPhone" type="tel" maxlength="30" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="fHostEmail">Email</label>
+            <input id="fHostEmail" name="hostEmail" type="email" maxlength="100" autocomplete="off">
+          </div>
+        </div>
+        <fieldset class="cohosts">
+          <legend>Co-hosts <span class="opt">(up to 5)</span></legend>
+          <div id="coHostRows"></div>
+          <button type="button" class="btn" id="btnAddCoHost" data-action="add-cohost">+ Add co-host</button>
+        </fieldset>
+        <div class="field">
+          <label for="fRsvpBy">Please reply by <span class="opt">(optional)</span></label>
+          <input id="fRsvpBy" name="rsvpBy" type="date">
+        </div>
+      </details>
+
+      <p class="form-error" id="formError" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="btnCancelEvent">Cancel</button>
+        <button type="submit" class="btn primary">Save event</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="docDialog" class="doc-dialog" aria-labelledby="docTitle">
+    <div class="doc-head">
+      <h2 id="docTitle">Document</h2>
+      <button type="button" class="icon-btn" id="btnCloseDoc" title="Close" aria-label="Close">&times;</button>
+    </div>
+    <div class="doc-body">
+      <div class="doc-options" id="docOptions"></div>
+      <div class="doc-preview" id="docPreview" role="img" aria-label="Preview of the document" tabindex="0"></div>
+    </div>
+    <p class="hint" id="docNote"></p>
+    <div class="dialog-actions doc-actions">
+      <button type="button" class="btn primary" id="btnDocShare">Share</button>
+      <button type="button" class="btn" id="btnDocPng">Download image</button>
+      <button type="button" class="btn" id="btnDocPdf">Download PDF</button>
+      <button type="button" class="btn" id="btnDocCopy">Copy text</button>
+    </div>
+  </dialog>
+
+  <dialog id="paletteDialog" aria-labelledby="paletteTitle">
+    <h2 id="paletteTitle">Personalise</h2>
+    <p class="hint">Pick a colour pair (main and accent). Saved on this device. Light or dark mode is the sun/moon button.</p>
+    <div class="palette-grid" id="paletteGrid" role="group" aria-label="Colour palettes"></div>
+    <div class="custom-colours">
+      <h3>Custom</h3>
+      <div class="field-row">
+        <div class="field"><label for="cMain">Main colour</label><input id="cMain" type="color" value="#2f6fed"></div>
+        <div class="field"><label for="cAccent">Accent colour</label><input id="cAccent" type="color" value="#e07a1f"></div>
+      </div>
+      <p class="hint">Colours are adjusted automatically so text stays readable in light and dark mode.</p>
+    </div>
+    <div class="dialog-actions"><button type="button" class="btn primary" id="btnClosePalette">Done</button></div>
+  </dialog>
+
+  <dialog id="pickDialog" aria-labelledby="pickTitle">
+    <h2 id="pickTitle">Pick guests from your master list</h2>
+    <div class="field">
+      <label for="pickSearch" class="sr-only">Search the master list</label>
+      <input id="pickSearch" type="search" placeholder="Search names or groups" autocomplete="off" maxlength="60">
+    </div>
+    <div class="pick-tools">
+      <button type="button" class="btn" id="pickAll">Select all shown</button>
+      <button type="button" class="btn" id="pickNone">Clear all</button>
+      <button type="button" class="btn" id="pickManage">Edit master list</button>
+    </div>
+    <ul class="pick-list" id="pickList"></ul>
+    <p class="pick-total" id="pickTotal" role="status" aria-live="polite"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" id="pickCancel">Cancel</button>
+      <button type="button" class="btn primary" id="pickApply">Apply to event</button>
+    </div>
+  </dialog>
+
+  <dialog id="masterDialog" class="doc-dialog" aria-labelledby="masterTitle">
+    <div class="doc-head">
+      <h2 id="masterTitle">Master lists</h2>
+      <button type="button" class="icon-btn" id="btnCloseMaster" title="Close" aria-label="Close">&times;</button>
+    </div>
+    <p class="hint">Kept on this device and reused for every event. Changing an entry here does not change events you have already planned.</p>
+    <div class="master-grid">
+      <section aria-labelledby="mgHead">
+        <h3 id="mgHead">Guests (families and households)</h3>
+        <p class="hint" id="mgTotal"></p>
+        <form id="mgForm" class="add-form" novalidate>
+          <input type="hidden" name="id">
+          <div class="field grow"><label for="mgName">Name</label><input id="mgName" name="name" maxlength="60" autocomplete="off" placeholder="e.g. Sharma family" required></div>
+          <div class="field narrow"><label for="mgAdults">Adults</label><input id="mgAdults" name="adults" type="number" min="0" max="50" value="2" inputmode="numeric"></div>
+          <div class="field narrow"><label for="mgKids">Kids</label><input id="mgKids" name="kids" type="number" min="0" max="50" value="0" inputmode="numeric"></div>
+          <div class="field grow"><label for="mgPhone">Phone <span class="opt">(optional)</span></label><input id="mgPhone" name="phone" type="tel" maxlength="30" autocomplete="off"></div>
+          <div class="field grow"><label for="mgGroup">Group <span class="opt">(optional)</span></label><input id="mgGroup" name="group" maxlength="30" list="groupList" autocomplete="off" placeholder="Family, Friends, Work..."></div>
+          <datalist id="groupList"><option value="Family"><option value="Relatives"><option value="Friends"><option value="Neighbours"><option value="Work"><option value="Church"></datalist>
+          <fieldset class="members-edit">
+            <legend>Members <span class="opt">(optional names and phone numbers; counts above stay the total)</span></legend>
+            <div id="memberRows"></div>
+            <button type="button" class="btn" id="btnAddMember">+ Add member</button>
+          </fieldset>
+          <button type="submit" class="btn primary" id="mgSave">Add</button>
+          <button type="button" class="btn" id="mgCancel" hidden>Cancel edit</button>
+        </form>
+        <ul class="rows" id="mgList"></ul>
+      </section>
+      <section aria-labelledby="mcHead">
+        <h3 id="mcHead">Caterers</h3>
+        <form id="mcForm" class="add-form" novalidate>
+          <input type="hidden" name="id">
+          <div class="field grow"><label for="mcName">Name</label><input id="mcName" name="name" maxlength="60" autocomplete="off" required></div>
+          <div class="field grow"><label for="mcPhone">Contact number</label><input id="mcPhone" name="phone" type="tel" maxlength="30" autocomplete="off"></div>
+          <div class="field grow"><label for="mcNote">Note <span class="opt">(cuisine, price...)</span></label><input id="mcNote" name="note" maxlength="80" autocomplete="off"></div>
+          <button type="submit" class="btn primary" id="mcSave">Add</button>
+          <button type="button" class="btn" id="mcCancel" hidden>Cancel edit</button>
+        </form>
+        <ul class="rows" id="mcList"></ul>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog id="aboutDialog" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">About Event Planner</h2>
+    <p id="aboutVersion"></p>
+    <p>Plan an occasion in one place: details, guests and RSVPs, a to-do and shopping list, and a menu. Create an invitation or a summary to share. Everything is stored on this device only. Nothing is sent anywhere unless you share a file.</p>
+    <p>Events are shared with the Countdown app when both are opened from the same site, and can be moved between devices with Export and Import.</p>
+    <p class="muted">Powered by Forjé &middot; &copy; 2026 Isaac A Gera &middot; MIT licence</p>
+    <div class="dialog-actions"><button type="button" class="btn primary" id="btnCloseAbout">Close</button></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+﻿# Event Planner - Design
+
+- **Version:** 0.1.0 | **Stack:** vanilla HTML, CSS, ES modules, no build step (Live Server / GitHub Pages)
+
+## Why this stack
+Same family as Countdown, so `EventStore` and the date maths lift directly. No Node or bundler on Windows. ES modules need an HTTP server (Live Server), not `file://`, which is already the family rule for PWAs.
+
+## Files
+| File | Role |
+|---|---|
+| `index.html` | Shell, dialogs, theme bootstrap (sets theme before first paint) |
+| `css/styles.css` | Tokens (CSS variables), light/dark, layout, components |
+| `js/config.js` | `APP_NAME`, `APP_VERSION` (single version constant) |
+| `js/store.js` | `EventStore`: load/save/validate/normalise, export, merge-import |
+| `js/dates.js` | Countdown maths lifted from Countdown, plus `whenLabel`, `whenTone`, form date helpers |
+| `js/util.js` | `esc`, `uid`, `toast`, inline SVG icons |
+| `js/app.js` | State, rendering, event delegation, dialogs, theme, menu, import/export |
+| `sw.js`, `manifest.webmanifest`, `icons/` | PWA |
+
+## Data model (extends Countdown's record)
+Countdown fields unchanged: `id, title, date, allDay, category, repeat, repeatEvery, repeatUnit, notes, createdAt, updatedAt, source`.
+Added, all optional:
+```
+venue: string(120)        venueAddress: string(200)      plan: string(2000)
+guests: [{ id, name(60), count 1..50, rsvp: invited|yes|maybe|no }]
+tasks:  [{ id, text(100), kind: todo|buy, done }]
+menu:   [{ id, item(80), course, note(80) }]
+```
+Key `forje_events_v1`, envelope `{ type:"forje-events", schemaVersion:1, ... }`. New records get `source: "event-planner"`; existing records keep their source.
+
+## Key decisions
+- **Unknown fields are preserved.** `normalise()` starts from `{...input}`. Planner fields are only written when present, so a Countdown-only record stays untouched until a planner field is set.
+- **Import merges** `{...existing, ...incoming}` instead of replacing, so a Countdown backup can't wipe guests, tasks or menu.
+- **Sanitised lists.** Guests, tasks and menu are type-checked, clipped and capped at 500 items on every save.
+- **Escaping.** All rendered text goes through `esc()`. Template strings, no `innerHTML` with raw data.
+- **One render path.** `render()` redraws list and detail from storage after every change; a 30 s tick updates only countdown text so typing is never interrupted. Focus is restored to the control that triggered the change.
+- **Phone navigation.** `data-pane` toggles list/detail under 900px; opening an event pushes a history entry so the browser/Android back button returns to the list.
+- **Service worker.** Cache-first, core assets atomic, optional assets best-effort. No `skipWaiting`, so an open session never swaps JS mid-use; new version applies on next open. Bump `CACHE_NAME` with `APP_VERSION`.
+- **iOS PWA.** Export uses Web Share with a file when installed (blob downloads are ignored in standalone WebKit), anchor download otherwise. Needs a real-iPhone check.
+
+## Same-origin note
+`localStorage` is per origin. On GitHub Pages both apps share data if hosted under the same `<user>.github.io`. On Live Server, different ports are different origins, so move events with Export/Import.
+
+## v0.2.0 design notes
+New modules: `js/palette.js` (palettes, colour maths, contrast), `js/geo.js` (map parsing and URLs), `js/render.js` (canvas drawing for invitation and summary), `js/pdf.js` (minimal PDF writer).
+
+**New optional record fields:** `venueLat, venueLng, mapUrl, hostName, hostPhone, hostEmail, coHosts[{id,name,phone}], rsvpBy (YYYY-MM-DD), inviteMessage(300)`. Same rules as before: only touched when present, clipped, validated; bad coordinates/URLs/dates are dropped.
+
+**Palette.** `computeVars()` derives `--primary`, `--primary-strong`, `--on-primary`, `--accent`, `--focus` for each mode. Dark mode lightens the main colour; `ensureContrast()` pushes text colours to 4.5:1 against the surface. Both modes are cached in `ep_vars` and applied by an inline script in `<head>` to avoid a colour flash. Settings keys: `ep_palette`, `ep_custom`, `ep_theme`, `ep_categories`, `ep_groupby` (all device-local, outside the shared event store).
+
+**Documents.** Everything is drawn on A4-ratio canvases (1240 x 1754). The invitation stacks measured text blocks and shrinks them together (down to 50%) until they fit; the summary uses a small flow layout with automatic pagination, repeated page headers and footers. PNG for multi-page summaries stitches the pages vertically, scaled to stay under about 12 megapixels. PDF embeds each page as a JPEG (DCTDecode); xref offsets are computed from written byte lengths. Trade-off: no selectable text and no live links in the PDF, no library or font files needed, works offline.
+
+**Sharing.** `navigator.share({files})` where supported (phones, installed PWAs); falls back to a download with a message. Invitation shares the picture plus a text caption; the summary shares the PDF.
+
+**Repeat mapping.** UI "daily" is stored as `repeat: "custom", repeatEvery: 1, repeatUnit: "day"` so Countdown reads it without changes.
+
+## v0.3.0 design notes
+**Master lists** (`js/master.js`, key `ep_master_v1`, not the shared event key): `{ guests: [{id,name,adults,kids,phone,group}], caterers: [{id,name,phone,note}] }`, capped at 500 and 100. Not shared with Countdown.
+
+**Event guest record** gains optional `adults`, `kids`, `masterId`; `count` is kept equal to adults + kids so older readers still work. `splitOf(g)` reads old records (count only) as all adults. **Event caterers:** `caterers: [{id,name,phone,note}]` (max 10) and `catererId`, which is dropped unless it matches a shortlisted caterer.
+
+**Copy, not reference.** Picking a master guest copies name/adults/kids into the event, linked by `masterId`. Re-opening the picker keeps per-event numbers and only adds/removes linked guests; hand-added guests are never touched. Deleting a master entry leaves event copies in place.
+
+**Backup envelope** gains a top-level `master` field (ignored by Countdown). Import merges master entries by id with the same sanitising as the UI.
+
+## v0.9.0 design notes
+- **Import precedence:** same id on both sides -> the later `updatedAt` wins; incoming older copies are skipped (`older` count). Winning incoming copies merge over the existing record, so fields only the existing record has survive. Imported records keep their own `updatedAt` (`normalise(..., {touch:false})`).
+- **Unreadable data is never destroyed:** `load()` keeps records failing `validate()` in `unreadable` and `save()` writes them back; unparseable JSON is copied to `forje_events_v1_unreadable_<timestamp>` first. `validate()` now requires a readable date (`isReadableDate`).
+- **Recurrence:** `nthOccurrence(base, step, k)` counts from the original date (month-end clamp, local time kept); `occurrence()` jumps near "now" using maximum step lengths, then steps forward.
+- **Dialogs:** every modal opens via `openModal()` (records opener + a re-findable selector); a per-dialog `close` listener moves the toast back to `<body>` and restores focus after re-renders (fallback: detail heading, selected card, New/Events button).
+- **Transitions:** `withTransition(update)` wraps navigation (open event, back, Upcoming/Past, tabs) in `document.startViewTransition`; skipped when reduced motion is on or a dialog is open. Dialogs fade via CSS keyframes.
+- **Sharing:** previews pre-build PNG + PDF (`prepareFiles`); in the installed app (`isStandalone()`), Download buttons go through the share sheet and failures never claim a download.
+- **Palette:** text colours are pushed to 4.5:1 against `--surface-2` (the hardest text background in each mode). New token `--field-border` for form fields (3:1).
+- **Master members:** `members: [{id,name,phone}]` (max 20) on master guests and copied onto event guests; counts still come from adults/kids.
+
+## v0.9.2 design notes (pagination)
+`PAGE_SIZE = 10` and `state.page` in `app.js`. `listData()` filters and sorts the whole list, then clamps `state.page` into `1..pages` and returns `pageItems` (the slice for this page) next to the full `list`; every caller that needs "what is on screen" uses `pageItems`, anything that needs the whole result (group counts, `showPageOf`, the totals in the pager) uses `list`. The pager (`#pager`, a `<nav aria-label="Event pages">`) is static HTML updated by `renderPager()`, so a focused Previous/Next button is never rebuilt; the first/last-page state is `aria-disabled`, not `disabled`, so it keeps focus. Page changes go through `withTransition()`. `openEvent()` calls `showPageOf(id)` so a saved or opened event is always on a visible page. Paging is not stored (a reload starts at page 1).
+
+## v0.9.3 design notes (sort + pager bar)
+The pager moved from under the list into `#listBar` (above `#eventList`), next to `#sortBy`, matching Countdown. The pager buttons are round 44px `.pager-btn` ("‹" / "›") with `aria-disabled`; `#pagerInfo` shows "n / N" visibly (`aria-hidden`) and a full sentence in an `.sr-only` span inside a `role="status"` live region. `state.sort` (`soonest | latest | name | category`, stored under `ep_sort`) feeds one comparator in `listData()`: occasion first when grouping is on, otherwise name or occasion or date, with date or name as the tie-break; "Nearest" flips direction on the Past tab. `#listBar` is hidden when fewer than two events are listed. Changing the sort resets `state.page` to 1.

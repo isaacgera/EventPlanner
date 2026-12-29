@@ -1,0 +1,28 @@
+{
+  "id": "./",
+  "name": "Event Planner",
+  "short_name": "Events",
+  "description": "Plan events with guests, to-dos, shopping, a menu and caterers, then share an invitation. Works offline, installs as an app, nothing leaves your device.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#14121c",
+  "theme_color": "#6a45d6",
+  "categories": ["lifestyle", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "screenshots": [
+    { "src": "icons/screenshot-narrow-list.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Upcoming events on a phone" },
+    { "src": "icons/screenshot-narrow-detail.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "An event with its countdown and guest list" },
+    { "src": "icons/screenshot-wide.png", "sizes": "1440x900", "type": "image/png", "form_factor": "wide", "label": "Event list and details side by side on a laptop" }
+  ],
+  "prefer_related_applications": false
+}

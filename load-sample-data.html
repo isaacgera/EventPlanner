@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Sample data loader · Event Planner</title>
+  <style>
+    :root {
+      --bg: #f6f4fb; --surface: #ffffff; --surface-2: #f0edf8; --text: #1d1b2b; --muted: #5d5a70;
+      --border: #d9d4ea; --primary: #6a45d6; --primary-strong: #5433b8; --on-primary: #ffffff;
+      --danger: #b3261e; --ok: #1e7a4a; --focus: #6a45d6; --radius: 12px; --radius-sm: 8px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14121c; --surface: #1e1b2b; --surface-2: #292539; --text: #efecf8; --muted: #b3aeca;
+        --border: #3b3652; --primary: #a68bff; --primary-strong: #c2adff; --on-primary: #17112e;
+        --danger: #ff9a92; --ok: #6fd49b; --focus: #c2adff;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .skip-link {
+      position: absolute; left: .5rem; top: -4rem; background: var(--primary); color: var(--on-primary);
+      padding: .5rem .9rem; border-radius: var(--radius-sm); z-index: 10;
+    }
+    .skip-link:focus { top: .5rem; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: .75rem 1rem; }
+    header a { color: var(--primary-strong); font-weight: 600; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+    main { max-width: 760px; margin: 0 auto; padding: 1rem; }
+    h1 { font-size: 1.6rem; margin: .5rem 0 .75rem; line-height: 1.2; }
+    h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+    p { margin: 0 0 .75rem; }
+    code { background: var(--surface-2); padding: .05rem .35rem; border-radius: 4px; font-size: .92em; }
+    section {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1rem 1.1rem; margin-bottom: 1rem;
+    }
+    .muted { color: var(--muted); }
+    .warn {
+      border: 1px solid var(--danger); color: var(--danger); border-radius: var(--radius-sm);
+      padding: .6rem .8rem; margin-bottom: 1rem; display: none;
+    }
+    dl.counts { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; margin: 0; }
+    dl.counts dt { color: var(--muted); }
+    dl.counts dd { margin: 0; font-weight: 600; }
+    button {
+      min-height: 44px; min-width: 44px; padding: .55rem 1.1rem; border-radius: var(--radius-sm);
+      border: 1px solid var(--primary); background: var(--primary); color: var(--on-primary);
+      font: inherit; font-weight: 600; cursor: pointer; transition: transform 160ms ease-out, box-shadow 160ms ease-out;
+    }
+    button:hover:not(:disabled) { box-shadow: 0 2px 8px rgba(30, 20, 60, .18); transform: translateY(-1px); }
+    button.secondary { background: transparent; color: var(--primary-strong); }
+    button.danger { background: transparent; color: var(--danger); border-color: var(--danger); }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+    #status { min-height: 1.5rem; margin-top: .5rem; font-weight: 600; }
+    #status.error { color: var(--danger); }
+    #status.ok { color: var(--ok); }
+    @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <a href="index.html">&larr; Back to Event Planner</a>
+  </header>
+
+  <main id="main">
+    <h1>Sample data loader</h1>
+    <p>
+      This page adds 50 sample events (46 planner events and 4 Countdown-style records) and 31 master-list
+      entries (25 households and 6 caterers) so you can test Event Planner. Sample records have ids that start
+      with <code>ev_sample_</code>, <code>mg_sample_</code> or <code>mc_sample_</code>, so they can be removed
+      later without touching anything else.
+    </p>
+    <p class="muted">
+      Dates were generated relative to <strong>22 December 2026</strong>. The past and upcoming split
+      drifts as real time passes, so the counts below can change over time.
+    </p>
+    <p class="warn" id="protoWarn" role="alert">
+      This page must be opened through Live Server (http://), not by double-clicking the file. Browsers block the
+      app's modules and the sample file when opened from disk.
+    </p>
+
+    <section aria-labelledby="h-now">
+      <h2 id="h-now">What is on this device now</h2>
+      <dl class="counts">
+        <dt>Events</dt><dd id="cEvents">&hellip;</dd>
+        <dt>Upcoming / past</dt><dd id="cSplit">&hellip;</dd>
+        <dt>Master households</dt><dd id="cGuests">&hellip;</dd>
+        <dt>Master caterers</dt><dd id="cCaterers">&hellip;</dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="h-backup">
+      <h2 id="h-backup">1. Back up current data first</h2>
+      <p>
+        Downloads your current events and master lists as a <code>forje-events</code> backup file. You can import
+        it later from the app's Settings if anything goes wrong.
+      </p>
+      <button type="button" id="backupBtn" class="secondary">Download a backup of current data</button>
+    </section>
+
+    <section aria-labelledby="h-load">
+      <h2 id="h-load">2. Load sample data (merge)</h2>
+      <p>
+        Reads <code>sample-data.json</code> and imports it through the app's own import, which merges by id. Your
+        existing records stay in place. Loading again refreshes the sample records, so any edits you made to a
+        sample record are overwritten.
+      </p>
+      <button type="button" id="loadBtn">Load sample data (merge)</button>
+    </section>
+
+    <section aria-labelledby="h-remove">
+      <h2 id="h-remove">3. Remove sample data</h2>
+      <p>
+        Removes only records whose ids start with <code>ev_sample_</code>, <code>mg_sample_</code> or
+        <code>mc_sample_</code>. You will be asked to confirm first. Your own events and households are not changed.
+      </p>
+      <button type="button" id="removeBtn" class="danger">Remove sample data</button>
+    </section>
+
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <script type="module">
+    import { EventStore, STORAGE_KEY } from './js/store.js';
+    import { Master, MASTER_KEY } from './js/master.js';
+    import { isPast } from './js/dates.js';
+
+    const SAMPLE_PREFIXES = ['ev_sample_', 'mg_sample_', 'mc_sample_'];
+    const isSample = (id) => typeof id === 'string' && SAMPLE_PREFIXES.some((p) => id.startsWith(p));
+
+    const $ = (sel) => document.querySelector(sel);
+    const statusEl = $('#status');
+
+    function setStatus(message, kind = '') {
+      statusEl.textContent = message;
+      statusEl.className = kind;
+    }
+
+    function readRaw(key) {
+      try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; }
+    }
+
+    function refreshCounts() {
+      const events = EventStore.all();
+      const master = Master.all();
+      const sampleEvents = events.filter((e) => isSample(e.id)).length;
+      const upcoming = events.filter((e) => !isPast(e)).length;
+      const sampleGuests = master.guests.filter((g) => isSample(g.id)).length;
+      const sampleCaterers = master.caterers.filter((c) => isSample(c.id)).length;
+      $('#cEvents').textContent = `${events.length} (${sampleEvents} sample)`;
+      $('#cSplit').textContent = `${upcoming} upcoming, ${events.length - upcoming} past`;
+      $('#cGuests').textContent = `${master.guests.length} (${sampleGuests} sample)`;
+      $('#cCaterers').textContent = `${master.caterers.length} (${sampleCaterers} sample)`;
+    }
+
+    if (location.protocol === 'file:') {
+      $('#protoWarn').style.display = 'block';
+      for (const b of document.querySelectorAll('button')) b.disabled = true;
+      setStatus('Open this page through Live Server to use the buttons.', 'error');
+    }
+
+    $('#backupBtn').addEventListener('click', () => {
+      const envelope = EventStore.exportEnvelope();
+      const blob = new Blob([JSON.stringify(envelope, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `event-planner-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      setStatus(`Backup downloaded: ${envelope.events.length} events, ${envelope.master.guests.length} households, ${envelope.master.caterers.length} caterers.`, 'ok');
+    });
+
+    $('#loadBtn').addEventListener('click', async () => {
+      setStatus('Loading sample data…');
+      try {
+        const res = await fetch('./sample-data.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error(`sample-data.json could not be read (HTTP ${res.status}).`);
+        const payload = await res.json();
+        const r = EventStore.importEnvelope(payload);
+        refreshCounts();
+        setStatus(`Events: ${r.added} added, ${r.updated} updated, ${r.skipped} skipped. Master list: ${r.masterAdded} added, ${r.masterUpdated} updated.`, 'ok');
+      } catch (err) {
+        setStatus(`Could not load sample data. ${err.message}`, 'error');
+      }
+    });
+
+    $('#removeBtn').addEventListener('click', () => {
+      const events = EventStore.all();
+      const master = Master.all();
+      const evCount = events.filter((e) => isSample(e.id)).length;
+      const mCount = master.guests.filter((g) => isSample(g.id)).length + master.caterers.filter((c) => isSample(c.id)).length;
+      if (!evCount && !mCount) {
+        setStatus('No sample records found.', 'ok');
+        return;
+      }
+      if (!confirm(`Remove ${evCount} sample events and ${mCount} sample master-list entries? Your own records are not changed.`)) {
+        setStatus('Removal cancelled.');
+        return;
+      }
+      // Filter the stored arrays directly so no other record is rewritten or re-normalised.
+      const rawEvents = readRaw(STORAGE_KEY);
+      if (Array.isArray(rawEvents)) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(rawEvents.filter((e) => !isSample(e?.id))));
+      }
+      const rawMaster = readRaw(MASTER_KEY);
+      if (rawMaster && typeof rawMaster === 'object') {
+        for (const key of ['guests', 'caterers']) {
+          if (Array.isArray(rawMaster[key])) rawMaster[key] = rawMaster[key].filter((x) => !isSample(x?.id));
+        }
+        localStorage.setItem(MASTER_KEY, JSON.stringify(rawMaster));
+      }
+      refreshCounts();
+      setStatus(`Removed ${evCount} sample events and ${mCount} sample master-list entries.`, 'ok');
+    });
+
+    refreshCounts();
+  </script>
+</body>
+</html>
