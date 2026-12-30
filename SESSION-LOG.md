@@ -140,3 +140,11 @@ Placeholder folder + docs created from the Ideas backlog via the New App Scaffol
 - Isaac completed the phone checks on the live app (including loading the sample data). Real-device verification is done.
 - Still to test later: Countdown to Event Planner sync on `isaacgera.github.io` (same browser, not the installed app): (1) an event added in Countdown shows in Event Planner; (2) guest, to-do, menu and venue added in Event Planner survive an edit in Countdown 1.2.5; (3) importing an older backup does not overwrite a newer event; (4) monthly repeat on the 31st does not drift.
 - Local, not yet pushed: docs commit after `629fef1` and the Ideas.md Built flip (each needs Isaac's go).
+
+## 30 Dec 2026 - v1.1 prototype (update prompt + manage events), NOT released
+- Isaac's requests: (1) a "new version available" prompt with Update now / Later; (2) bulk delete or reset of events across Event Planner and Countdown Timer. Choices: both apps; tick-and-delete plus "select past" plus delete all; prototype first.
+- Built in `prototypes/v1.1/` (own port 5511, so its storage is separate from the live app; `prototypes/` is git-ignored). Details and the port-to-live checklist are in `prototypes/README.md`.
+- Update prompt: `js/updates.js`, service worker message `SKIP_WAITING`, no change to the "never swap mid-session" rule; Update now is refused while a dialog is open; update checks on return to the app and hourly.
+- Manage events: `js/admin.js`; guarded wipe (backup saved and read back, or download plus tick box; then type DELETE; cancel anywhere changes nothing); also "Delete master lists"; shared-with-Countdown warning in the text.
+- Verified in real Edge: 38 of 38 admin checks; update flow 14 of 15 (the last check raced the reload). Phone layout reviewed from screenshots.
+- Not done: port to the live app (1.1.0), docs for the new features (userguide, SPEC), real-device checks, and the cross-app tests (needs both ported).

@@ -10,6 +10,8 @@ import { PALETTES, applyPalette, setPalette, setCustom, getSelection, getCustom 
 import { parseLocation, mapsUrl, mapFieldValue, mapLinkLabel } from "./geo.js";
 import { renderInvitation, qrTarget, renderSummary, stitchPages, canvasToBlob, inviteText, summaryText, INVITE_STYLES } from "./render.js";
 import { canvasesToPdf } from "./pdf.js";
+import { watchForUpdates } from "./updates.js";
+import { initAdmin } from "./admin.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -38,19 +40,12 @@ const state = {
 
 /* ------------------------------------------------- service worker + updates */
 // Registered first, so an error later in this module can't stop offline support.
-// The worker does not skipWaiting: a new version applies the next time the app is
-// opened, and this tells the user one is ready.
+// The worker does not skipWaiting by itself: when a new version is ready, updates.js shows
+// "Update now / Later" and only swaps it in if the user agrees.
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
-  navigator.serviceWorker.register("sw.js").then((reg) => {
-    const announce = () => toast("An update is ready. Close and reopen Event Planner to use it.", { long: true });
-    if (reg.waiting && navigator.serviceWorker.controller) announce();
-    reg.addEventListener("updatefound", () => {
-      const w = reg.installing;
-      w?.addEventListener("statechange", () => {
-        if (w.state === "installed" && navigator.serviceWorker.controller) announce();
-      });
-    });
-  }).catch((err) => console.warn("Service worker registration failed:", err));
+  navigator.serviceWorker.register("sw.js")
+    .then((reg) => watchForUpdates(reg))
+    .catch((err) => console.warn("Service worker registration failed:", err));
 }
 
 const layout = $("#main");
@@ -1530,6 +1525,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hi
 
 function runMenu(action) {
   if (action === "master") openMaster();
+  else if (action === "manage") admin.openManage();
   else if (action === "export") exportBackup();
   else if (action === "import") $("#importFile").click();
   else if (action === "about") openModal($("#aboutDialog"));
@@ -1541,6 +1537,18 @@ menu.addEventListener("click", (e) => {
   if (!item) return;
   setMenu(false);
   runMenu(item.dataset.menu);
+});
+
+/* ------------------------------------------------ admin: manage / reset */
+
+// After events or master lists are deleted in bulk: redraw, and leave the detail view if its event is gone.
+const admin = initAdmin({
+  openModal,
+  isStandalone,
+  afterChange: () => {
+    render();
+    if (isNarrow() && layout.dataset.pane === "detail" && !state.selectedId) showListPane();
+  },
 });
 
 /* --------------------------------------------- phone bottom bar + sheet */

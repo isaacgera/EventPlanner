@@ -85,6 +85,9 @@ export const Master = {
   },
   removeCaterer(id) { const m = load(); m.caterers = m.caterers.filter((c) => c.id !== id); save(m); },
 
+  /** Empty both lists (used by the guarded "Delete master lists" admin action). */
+  clearAll() { save({ guests: [], caterers: [] }); },
+
   /** Merge a backup's master data by id. Returns counts. */
   merge(payload) {
     const m = load();

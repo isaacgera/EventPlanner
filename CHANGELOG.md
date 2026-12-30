@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 (December 2026)
+
+- New "A new version is available" bar with Update now and Later. New versions no longer wait silently for the app to be reopened. Update now is refused while a form or dialog is open.
+- Manage events: tick and delete several events, select all past events, or delete everything; also Delete master lists. Every wipe needs a backup that is really saved (Save dialog, checked by reading it back, or a download plus a confirmation tick) and the word DELETE typed. Cancelling changes nothing.
+- The app checks for new versions when you return to it and once an hour.
+
 ## 1.0.0 (December 2026)
 
 First release.

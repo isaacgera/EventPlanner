@@ -1,12 +1,13 @@
 // Event Planner service worker.
 // Bump CACHE_NAME on every release (match js/config.js APP_VERSION) so clients update.
-const CACHE_NAME = "event-planner-v1.0.0";
+const CACHE_NAME = "event-planner-v1.1.0";
 
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./css/styles.css",
+  "./js/admin.js",
   "./js/app.js",
   "./js/config.js",
   "./js/dates.js",
@@ -17,6 +18,7 @@ const CORE_ASSETS = [
   "./js/qr.js",
   "./js/render.js",
   "./js/store.js",
+  "./js/updates.js",
   "./js/util.js",
   "./icons/icon.svg",
 ];
@@ -42,8 +44,12 @@ self.addEventListener("install", (event) => {
       await Promise.all(OPTIONAL_ASSETS.map((url) => cache.add(fresh(url)).catch(() => {})));
     })
   );
-  // No skipWaiting here: a new version waits until the app is reopened, so an open
-  // session never swaps its JS modules mid-use. The page shows an "update ready" note.
+  // No skipWaiting here: a new version waits, so an open session never swaps its JS modules
+  // mid-use. The page shows "new version available" and sends SKIP_WAITING if the user agrees.
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {

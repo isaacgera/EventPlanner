@@ -60,3 +60,10 @@
 
 ## v1.1 ideas
 Budget and costs, shopping totals and food quantities, reminders, merged all-events view, repeat editing in the form.
+
+## v1.1.0 (ported 30 Dec 2026, not yet pushed)
+- [x] Prototype `prototypes/v1.1/`: update prompt (Update now / Later) and Manage events (tick-and-delete, select past, delete all, delete master lists) with the guarded wipe; Isaac approved
+- [x] Ported to live as 1.1.0 (version, cache name `event-planner-v1.1.0`); requirements 32 to 34, design notes, user guide, README, overview, CHANGELOG updated
+- [x] Regression run on the live files: admin checks 38/38
+- [ ] Publishing scan, commit and push (needs Isaac's go), then Pages check
+- [ ] Port Countdown 1.3.0 at the same time, then test the cross-app delete and the update prompt on the live sites (the installed 1.0.0 apps will show the old "close and reopen" note once, then 1.1.0 uses the new bar)

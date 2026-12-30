@@ -18,6 +18,8 @@ Mobile-first, installable, works offline. Your data stays on your device: no acc
 - Event summary (plan, guests, tasks, menu) as image, PDF or text
 - Light and dark themes, two-colour palettes or your own
 - Backup and restore (JSON, merges by newest copy); same event format as Countdown Timer
+- Manage events: tick and delete several at once, select past events, delete all, or empty the master lists, behind a saved-backup check and a typed confirmation
+- "New version available" prompt with Update now / Later
 - Installable PWA (Chrome, Edge, Android, iPhone "Add to Home Screen"), works offline
 
 ## Run it locally
@@ -44,6 +46,8 @@ js/store.js           storage, import/export, validation
 js/render.js          invitation and summary drawn on canvas
 js/qr.js              small QR code encoder (no dependency)
 js/pdf.js             small PDF writer
+js/admin.js           manage events and the guarded delete
+js/updates.js         "new version available" prompt
 js/dates.js, geo.js, master.js, palette.js, util.js, config.js
 sw.js, manifest.webmanifest, icons/
 userguide.html, overview.html

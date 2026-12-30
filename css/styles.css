@@ -468,3 +468,30 @@ button.sheet-item:hover { background: var(--surface-2); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- v1.1: update bar, admin actions ---------- */
+.btn.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+[data-theme="dark"] .btn.danger { color: #1a0b0a; }
+.btn.danger:disabled { opacity: .45; cursor: not-allowed; }
+.btn.danger-outline { color: var(--danger); border-color: var(--danger); }
+.btn.danger-outline:disabled { opacity: .5; cursor: default; color: var(--muted); border-color: var(--border); }
+.manage-actions { flex-wrap: wrap; justify-content: space-between; }
+.guard-steps { margin: .5rem 0; padding-left: 1.3rem; }
+.guard-steps li { margin-bottom: .9rem; }
+.guard-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .4rem; }
+#btnCloseManage { font-size: 1.8rem; line-height: 1; }
+
+.update-bar {
+  position: fixed; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 60;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem .9rem;
+  width: max-content; max-width: calc(100vw - 1.5rem); padding: .6rem .8rem;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border); border-left: 4px solid var(--primary);
+  border-radius: var(--radius); box-shadow: var(--shadow-lift);
+  opacity: 0; visibility: hidden; transform: translate(-50%, 1rem); pointer-events: none;
+  transition: opacity var(--t), transform var(--t), visibility 0s linear var(--t);
+}
+.update-bar.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); pointer-events: auto; transition-delay: 0s; }
+.update-actions { display: flex; gap: .5rem; }
+@media (max-width: 599px) { .update-bar { bottom: calc(5.4rem + env(safe-area-inset-bottom)); } }
+#manageList { max-height: 32vh; }
+.manage-actions .btn { flex: 1 1 12rem; }

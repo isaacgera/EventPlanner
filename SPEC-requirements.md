@@ -65,3 +65,8 @@ Budget and costs, per-guest personalised invitations, reminders/notifications, m
 
 ## Verification status
 Real-device checks on the live URL were completed by Isaac on 29 Dec 2026. Still to test: the Countdown to Event Planner sync (same browser, `isaacgera.github.io`).
+
+## v1.1.0 additions (30 Dec 2026)
+32. **New version prompt.** When a new version is waiting, a bar offers **Update now** or **Later**. The service worker never takes over by itself; Update now asks it to (`SKIP_WAITING`) and reloads once it has (4 s fallback). Update now is refused while a dialog is open. Later hides the bar until the next visit. The app checks for updates on return to the foreground and hourly.
+33. **Manage events.** From the ... menu (phone: Settings sheet). A searchable list of all events with tick boxes, **Select all shown**, **Select past events**, **Clear**, and **Delete N selected...**. Selecting everything resets the list.
+34. **Guarded wipe.** Every bulk delete (events, and master lists) needs: (1) a backup of all events and master lists that is really saved (the browser's Save dialog, written and read back; if unavailable, a download or share plus an "I have checked the backup file is saved" tick), then (2) the typed word DELETE (exact, upper case). Cancelling or closing at any step changes nothing. Events are shared with Countdown Timer, so the dialogs say that deletion removes them there too. Unreadable records set aside by the store are never removed by this action.

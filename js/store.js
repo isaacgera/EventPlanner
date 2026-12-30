@@ -232,6 +232,15 @@ export const EventStore = {
     save(load().filter((e) => e.id !== id));
   },
 
+  /** Delete several events at once. Returns how many were removed. Unreadable records are never touched. */
+  removeMany(ids) {
+    const drop = new Set(ids);
+    const before = load();
+    const keep = before.filter((e) => !drop.has(e.id));
+    if (keep.length !== before.length) save(keep);
+    return before.length - keep.length;
+  },
+
   exportEnvelope() {
     return {
       type: "forje-events",

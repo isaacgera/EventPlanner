@@ -41,6 +41,7 @@
           <button type="button" data-menu="master">Master lists</button>
           <button type="button" data-menu="export">Export backup</button>
           <button type="button" data-menu="import">Import backup</button>
+          <button type="button" data-menu="manage">Manage events…</button>
           <button type="button" data-menu="about">About</button>
         </div>
       </div>
@@ -113,6 +114,7 @@
     <div class="sheet-group">
       <button type="button" class="sheet-item" data-menu="export"><span>Export backup</span><span class="muted">Save events and master lists to a file</span></button>
       <button type="button" class="sheet-item" data-menu="import"><span>Import backup</span><span class="muted">Merge a backup file into this device</span></button>
+      <button type="button" class="sheet-item" data-menu="manage"><span>Manage events</span><span class="muted">Delete several events, or reset everything</span></button>
     </div>
     <h3>Personalise</h3>
     <div class="sheet-group">
@@ -342,6 +344,54 @@
         </form>
         <ul class="rows" id="mcList"></ul>
       </section>
+    </div>
+  </dialog>
+
+  <dialog id="manageDialog" class="doc-dialog" aria-labelledby="manageTitle">
+    <div class="doc-head">
+      <h2 id="manageTitle">Manage events</h2>
+      <button type="button" class="icon-btn" id="btnCloseManage" title="Close" aria-label="Close">&times;</button>
+    </div>
+    <p class="hint">Tick the events you want to delete. Events are shared with Countdown Timer on this device, so deleting them here removes them there too. You will be asked to save a backup first.</p>
+    <div class="field">
+      <label for="manageSearch" class="sr-only">Search events</label>
+      <input id="manageSearch" type="search" placeholder="Search events" autocomplete="off" maxlength="60">
+    </div>
+    <div class="pick-tools">
+      <button type="button" class="btn" data-manage="all">Select all shown</button>
+      <button type="button" class="btn" data-manage="past">Select past events</button>
+      <button type="button" class="btn" data-manage="none">Clear</button>
+    </div>
+    <ul class="pick-list" id="manageList"></ul>
+    <p class="pick-total" id="manageTotal" role="status" aria-live="polite"></p>
+    <div class="dialog-actions manage-actions">
+      <button type="button" class="btn danger-outline" id="btnManageMaster">Delete master lists…</button>
+      <button type="button" class="btn danger" id="btnManageDelete" disabled>Delete selected…</button>
+    </div>
+  </dialog>
+
+  <dialog id="guardDialog" aria-labelledby="guardTitle">
+    <h2 id="guardTitle">Delete</h2>
+    <p id="guardSummary"></p>
+    <p class="hint" id="guardShared"></p>
+    <ol class="guard-steps">
+      <li>
+        <strong>Save a backup first.</strong> It holds all your events and master lists, so you can bring them back with Import.
+        <div class="guard-row">
+          <button type="button" class="btn" id="guardBackup">Save backup file</button>
+          <span id="guardBackupState" role="status" aria-live="polite"></span>
+        </div>
+        <label class="toggle" id="guardCheckWrap" hidden><input type="checkbox" id="guardCheck"> I have checked the backup file is saved</label>
+      </li>
+      <li>
+        <label for="guardWord">Type <strong id="guardWordShow">DELETE</strong> to confirm</label>
+        <input id="guardWord" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10">
+      </li>
+    </ol>
+    <p class="form-error" id="guardMsg" role="alert"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" id="guardCancel">Cancel</button>
+      <button type="button" class="btn danger" id="guardGo" disabled>Delete</button>
     </div>
   </dialog>
 
