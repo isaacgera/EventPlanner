@@ -20,6 +20,7 @@ Mobile-first, installable, works offline. Your data stays on your device: no acc
 - Backup and restore (JSON, merges by newest copy); same event format as Countdown Timer
 - Manage events: tick and delete several at once, select past events, delete all, or empty the master lists, behind a saved-backup check and a typed confirmation
 - "New version available" prompt with Update now / Later
+- Phone navigation: a bottom bar that marks where you are, Events as a "home" button that resets the view, and Add/Edit event and Settings as full pages that the phone's Back button closes
 - Installable PWA (Chrome, Edge, Android, iPhone "Add to Home Screen"), works offline
 
 ## Run it locally

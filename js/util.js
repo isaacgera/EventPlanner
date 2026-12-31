@@ -20,7 +20,8 @@ let toastTimer = 0;
 export function toast(message, { long = false } = {}) {
   const el = document.getElementById("toast");
   if (!el) return;
-  const open = [...document.querySelectorAll("dialog[open]")];
+  // Phone pages (.as-page) are not in the top layer, so the toast stays on the page body for them.
+  const open = [...document.querySelectorAll("dialog[open]:not(.as-page)")];
   const host = open.length ? open[open.length - 1] : document.body;
   if (el.parentElement !== host) host.append(el);
   el.textContent = message;

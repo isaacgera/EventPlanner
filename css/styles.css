@@ -495,3 +495,36 @@ button.sheet-item:hover { background: var(--surface-2); }
 @media (max-width: 599px) { .update-bar { bottom: calc(5.4rem + env(safe-area-inset-bottom)); } }
 #manageList { max-height: 32vh; }
 .manage-actions .btn { flex: 1 1 12rem; }
+
+/* ---------- v1.2: "you are here" marker and phone pages ---------- */
+@media (max-width: 599px) {
+  .nav-btn { position: relative; padding-bottom: .4rem; }
+  .nav-btn::after {
+    content: ""; position: absolute; left: 50%; bottom: .1rem; width: 1.5rem; height: 3px; margin-left: -.75rem;
+    border-radius: 3px; background: var(--primary-strong); opacity: 0; transform: scaleX(.3);
+    transition: opacity var(--t), transform var(--t);
+  }
+  .nav-btn[aria-current="page"]::after { opacity: 1; transform: none; }
+  .nav-btn[aria-current="page"] { font-weight: 800; }
+  .nav-add[aria-current="page"] { color: var(--primary-strong); }
+  .nav-add[aria-current="page"] .nav-add-circle { box-shadow: 0 0 0 3px var(--primary-strong), var(--shadow-lift); }
+
+  /* Add/Edit event and Settings as pages: fill the space between the title bar and the bottom bar. */
+  html.page-open { overflow: hidden; }
+  dialog.as-page {
+    position: fixed; top: var(--page-top, 3.5rem); bottom: var(--page-bottom, 4.6rem); left: 0; right: 0;
+    margin: 0; width: 100%; max-width: none; height: auto; max-height: none;
+    border: 0; border-radius: 0; box-shadow: none; z-index: 25;
+    overflow-y: auto; overscroll-behavior: contain; padding: 1rem 1rem 0;
+  }
+  dialog.as-page[open] { animation: page-in 180ms ease-out; }
+  dialog.sheet.as-page { padding-bottom: 1rem; }
+  /* Save/Cancel stay reachable at the bottom of a long form. */
+  dialog.as-page .dialog-actions {
+    position: sticky; bottom: 0; background: var(--surface); margin: .75rem -1rem 0; padding: .6rem 1rem 2.3rem;
+    border-top: 1px solid var(--border);
+  }
+  /* The raised Add button rises above the bottom bar; the extra bottom padding keeps Cancel/Save clear of it. */
+  dialog.sheet.as-page .grip, dialog.sheet.as-page .dialog-actions { display: none; }
+}
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }

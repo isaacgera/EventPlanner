@@ -148,3 +148,21 @@ Placeholder folder + docs created from the Ideas backlog via the New App Scaffol
 - Manage events: `js/admin.js`; guarded wipe (backup saved and read back, or download plus tick box; then type DELETE; cancel anywhere changes nothing); also "Delete master lists"; shared-with-Countdown warning in the text.
 - Verified in real Edge: 38 of 38 admin checks; update flow 14 of 15 (the last check raced the reload). Phone layout reviewed from screenshots.
 - Not done: port to the live app (1.1.0), docs for the new features (userguide, SPEC), real-device checks, and the cross-app tests (needs both ported).
+
+## v1.1.0 SHIPPED - 30 Dec 2026
+- Pushed commit `12a5c2a` to `isaacgera/EventPlanner` (main). Live check: Pages serves `sw.js` with `event-planner-v1.1.0`, the page shows v1.1.0, `js/admin.js` returns 200 and Manage events is present.
+- Still to do: Isaac's live check on his phone and laptop (Update now / Later bar appears on a device that still has 1.0.0 installed; Manage events guard; delete crossing over to Countdown).
+
+## 31 Dec 2026 - v1.2 prototype (bottom-bar marker, Events = Home, Add/Edit and Settings as pages on phones), NOT released
+- Isaac's request after asking what the Events button did: add a "you are here" marker, make Events do more (clear search/filters, Upcoming, page 1, scroll to top, close an open event, return Home), and open Add/Edit event and Settings as pages instead of pop-ups. Agreed: A = Add/Edit and Settings, B = phone only, C = Settings page with the same items. Quick Spec = requirements 35 to 38.
+- Built in `prototypes/v1.2/` (own port 5512). Details and the port checklist are in `prototypes/README.md`.
+- Verified in real Edge: `ep-pages-real.mjs` 51 of 51; admin 38 of 38 (unchanged behaviour); toast 8 of 8; pager all but the known 320px one-row check; the older phone test fails only on checks tied to the replaced bottom sheet (backdrop tap, aria-expanded via sheet close) and the old "Events returns focus to the card".
+- Not done: Isaac's try-out of the prototype, port to live (1.2.0), docs for the live app (user guide, CHANGELOG), real-device check of the Back button on iPhone and Android.
+
+## v1.2.0 - 31 Dec 2026 (ported from prototype, release)
+- Ported `prototypes/v1.2/` to the live files: `js/app.js`, `js/util.js`, `js/updates.js`, `index.html`, `css/styles.css`; version 1.2.0 in `js/config.js`, cache `event-planner-v1.2.0` in `sw.js`. Before copying, a byte compare showed only those seven files differed between live and prototype, so nothing else was overwritten.
+- Docs updated: userguide (Getting around rewritten for the marker, Events = Home, pages and Back; Adding an event), README, overview, CHANGELOG 1.2.0, SPEC-requirements (status, note that items 24 and 25 are superseded on phones, items 35 to 38), SPEC-design (v1.2.0 notes), SPEC-tasks, prototypes README (git-ignored).
+- Verified on the LIVE files in real Edge: pages 51 of 51, admin 38 of 38, update flow 15 of 15, toast 8 of 8 (pager run last, see below).
+- Publishing scan over the folder (employer and personal identifiers, internal hosts, local paths): clean.
+- Findings worth remembering: a non-modal `<dialog>` plus `history.pushState` gives native Back-button behaviour for free, but the history entry must be removed before the next navigation starts (`closePage(dlg, then)`); toasts and the "another dialog took over" check must ignore page-mode dialogs; chained node test runs can hang after one finishes, so run them in separate processes.
+- Still to do: Isaac's check on real phones (Back button, swipe back on iPhone, page layout with the keyboard open, Events reset), then the phone update path (devices on 1.1.0 should show the Update now / Later bar).

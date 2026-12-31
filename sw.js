@@ -1,6 +1,6 @@
 // Event Planner service worker.
 // Bump CACHE_NAME on every release (match js/config.js APP_VERSION) so clients update.
-const CACHE_NAME = "event-planner-v1.1.0";
+const CACHE_NAME = "event-planner-v1.2.0";
 
 const CORE_ASSETS = [
   "./",

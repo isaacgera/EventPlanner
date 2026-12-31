@@ -57,7 +57,7 @@ function reloadOnce() {
 
 function updateNow() {
   // A reload would throw away a form that is half filled in, so ask the user to finish first.
-  if (document.querySelector("dialog[open]")) {
+  if (document.querySelector("dialog[open]:not(#settingsSheet)")) {
     const t = document.getElementById("toast");
     if (t) { t.textContent = "Finish or close what is open first, then tap Update now."; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 3500); }
     return;

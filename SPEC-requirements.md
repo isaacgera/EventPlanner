@@ -1,6 +1,6 @@
 ﻿# Event Planner - Requirements
 
-- **Category:** Home | **Tier:** Medium | **Mode:** Quick Spec | **Status:** Built (v1.0.0, live on GitHub Pages, 29 Dec 2026)
+- **Category:** Home | **Tier:** Medium | **Mode:** Quick Spec | **Status:** Built (v1.2.0, live on GitHub Pages)
 - **Build flags agreed 22 Dec 2026:** rigour Medium; vanilla HTML/CSS/ES modules, no build step; mobile-first installable PWA that also works on tablet and laptop; GitHub Pages + Live Server; MIT licence; local-first, no server, no external dependencies.
 
 ## Summary
@@ -70,3 +70,13 @@ Real-device checks on the live URL were completed by Isaac on 29 Dec 2026. Still
 32. **New version prompt.** When a new version is waiting, a bar offers **Update now** or **Later**. The service worker never takes over by itself; Update now asks it to (`SKIP_WAITING`) and reloads once it has (4 s fallback). Update now is refused while a dialog is open. Later hides the bar until the next visit. The app checks for updates on return to the foreground and hourly.
 33. **Manage events.** From the ... menu (phone: Settings sheet). A searchable list of all events with tick boxes, **Select all shown**, **Select past events**, **Clear**, and **Delete N selected...**. Selecting everything resets the list.
 34. **Guarded wipe.** Every bulk delete (events, and master lists) needs: (1) a backup of all events and master lists that is really saved (the browser's Save dialog, written and read back; if unavailable, a download or share plus an "I have checked the backup file is saved" tick), then (2) the typed word DELETE (exact, upper case). Cancelling or closing at any step changes nothing. Events are shared with Countdown Timer, so the dialogs say that deletion removes them there too. Unreadable records set aside by the store are never removed by this action.
+
+## v1.2.0 additions (Quick Spec, 31 Dec 2026, released)
+Items 24 and 25 above describe the 1.0 and 1.1 phone behaviour. From 1.2.0, items 35 to 38 replace the parts about the Events button, the Add form and the Settings bottom sheet on phones: Settings is no longer a bottom sheet (no backdrop tap or Close button) but a page, and Events always goes home.
+
+Agreed with Isaac: A = Add/Edit event and Settings become pages; B = phone only (under 600px), wide screens keep their pop-ups; C = Settings stays a simple page with the same items as today.
+
+35. **"You are here" marker.** The bottom bar marks the current screen: coloured label, slightly larger icon, a small bar under the label and `aria-current="page"`. Home = Events, the Add page = Add, the Settings page = Settings.
+36. **Events returns Home and resets the view.** Tapping Events closes any open page and goes Home. It also clears the search and occasion filter, switches to Upcoming, goes to page 1, closes an open event and scrolls to the top. It keeps the sort and Group choices. A half-filled Add form asks "Discard the changes?" first.
+37. **Add/Edit event and Settings open as pages (phone only).** Each fills the screen between the title bar and the bottom bar, which stays visible and usable. The phone's Back button or swipe closes the page (with the same discard question if the form has changes); after saving, the new event opens as before and Back returns to the list. Pop-ups that remain pop-ups on purpose: invitation, summary, guest picker, master lists, manage events, colours, About and the backup/DELETE guard.
+38. **Wide screens unchanged.** From 600px up, Add/Edit and Settings behave exactly as in 1.1.0.

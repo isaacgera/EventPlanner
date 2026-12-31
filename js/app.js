@@ -60,7 +60,7 @@ const setPane = (p) => { layout.dataset.pane = p; };
 // Soft cross-fade for navigation (see .kiro/steering/view-transitions.md). Data changes
 // happen immediately inside the callback; only the visual swap is animated.
 function withTransition(update) {
-  if (!document.startViewTransition || reduceMotion.matches || document.querySelector("dialog[open]")) {
+  if (!document.startViewTransition || reduceMotion.matches || document.querySelector("dialog[open]:not(.as-page)")) {
     update();
     return Promise.resolve();
   }
@@ -98,17 +98,85 @@ function openModal(dlg) {
   const opener = document.activeElement;
   dlg._opener = opener && opener !== document.body ? opener : null;
   dlg._openerSel = selectorFor(opener);
-  dlg.showModal();
+  if (dlg.hasAttribute("data-page") && isPhone()) openAsPage(dlg);
+  else dlg.showModal();
 }
+
+/* ------------------------------------------------- phone pages (Add/Edit, Settings) */
+// On phones, Add/Edit event and Settings are pages: a non-modal <dialog> laid over the area
+// between the title bar and the bottom bar, so the bottom bar stays usable. Each page has one
+// history entry, so the phone's Back button closes it. Wide screens keep the pop-ups.
+
+const pageDialogs = () => $$("dialog.as-page[open]");
+const openPage = () => pageDialogs()[0] || null;
+let ignorePops = 0;        // popstate events caused by our own history.back()
+let afterBack = null;      // work that must wait until that history.back() has happened
+const rootEl = document.documentElement;
+
+function setPageBounds() {
+  rootEl.style.setProperty("--page-top", Math.round($(".app-header").getBoundingClientRect().height) + "px");
+  rootEl.style.setProperty("--page-bottom", Math.round($(".bottom-nav").getBoundingClientRect().height) + "px");
+}
+
+function syncNavMarker() {
+  const here = $("#settingsSheet.as-page[open]") ? "settings" : $("#eventDialog.as-page[open]") ? "add" : "events";
+  $$(".bottom-nav [data-nav]").forEach((b) => {
+    if (b.dataset.nav === here) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  });
+}
+
+function setPageChrome(on) {
+  rootEl.classList.toggle("page-open", on);
+  // Keep keyboard and screen-reader focus on the page, not on the list behind it.
+  $("#main").inert = on;
+  $(".app-footer").inert = on;
+}
+
+function openAsPage(dlg) {
+  setPageBounds();
+  dlg.classList.add("as-page");
+  history.pushState({ page: dlg.id }, "");
+  dlg.show();
+  setPageChrome(true);
+  syncNavMarker();
+}
+
+/** Close a page (or any dialog). `then` runs once the history entry is gone, so what it does
+    next (for example opening the saved event) starts from a clean history. */
+function closePage(dlg, then) {
+  const wasPage = dlg.classList.contains("as-page") && dlg.open;
+  const needsBack = wasPage && history.state?.page === dlg.id;
+  dlg.close();
+  cleanupPage(dlg); // now, not when the async "close" event fires, so focus can move to the list at once
+  if (!needsBack) { then?.(); return; }
+  afterBack = then || null;
+  ignorePops++;
+  history.back();
+  setTimeout(() => { if (afterBack === then && ignorePops > 0) { ignorePops--; afterBack = null; then?.(); } }, 400);
+}
+
+function cleanupPage(dlg) {
+  if (!dlg.classList.contains("as-page")) return;
+  dlg.classList.remove("as-page");
+  dlg._wasPage = true; // read by onDialogClose: do not pull focus back if another page took over
+  if (!openPage()) setPageChrome(false);
+  syncNavMarker();
+}
+
+window.addEventListener("resize", () => { if (openPage()) setPageBounds(); });
 
 // "close" does not bubble, so each dialog gets its own listener.
 document.querySelectorAll("dialog").forEach((d) => d.addEventListener("close", onDialogClose));
 function onDialogClose(e) {
   const dlg = e.currentTarget;
   releaseToast(dlg);
+  cleanupPage(dlg);
   // Let the dialog's own close handlers (which may re-render) run first.
   setTimeout(() => {
-    if (document.querySelector("dialog[open]")) return; // another dialog took over
+    const wasPage = dlg._wasPage;
+    dlg._wasPage = false;
+    if (wasPage && openPage()) return; // one page swapped for another: focus belongs to the new one
+    if (document.querySelector("dialog[open]:not(.as-page)")) return; // another dialog took over
     let target = dlg._opener && dlg._opener.isConnected && dlg._opener.offsetParent ? dlg._opener : null;
     if (!target && dlg._openerSel) target = $(dlg._openerSel);
     if (!target || !target.offsetParent) target = fallbackFocus();
@@ -623,7 +691,47 @@ function showListPane() {
   });
 }
 
-window.addEventListener("popstate", () => { if (layout.dataset.pane !== "list") showListPane(); });
+window.addEventListener("popstate", () => {
+  // A history.back() we asked for (closing a page from code): just carry on with what was waiting.
+  if (ignorePops > 0) { ignorePops--; const f = afterBack; afterBack = null; f?.(); return; }
+  // The phone's Back button while a page is open closes the page (asking first if a form has changes).
+  const page = openPage();
+  if (page) {
+    if (page.id === "eventDialog" && formIsDirty() && !window.confirm("Discard the changes you made to this event?")) {
+      history.pushState({ page: page.id }, ""); // stay on the page
+      return;
+    }
+    if (page.id === "eventDialog") eventDialog._snapshot = null;
+    page.close();
+    return;
+  }
+  if (layout.dataset.pane !== "list") showListPane();
+});
+
+/** Home: close any page, then clear search and filters, show Upcoming page 1 and scroll to the top.
+    Sort and Group are kept. */
+function goHome() {
+  const reset = () => {
+    withTransition(() => {
+      state.query = ""; state.cat = ""; state.filter = "upcoming"; state.page = 1; state.selectedId = null;
+      $("#search").value = "";
+      setPane("list");
+      render();
+    });
+    window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
+    if (history.state?.detail) history.back();
+  };
+  const page = openPage();
+  if (!page) { reset(); return; }
+  if (page.id === "eventDialog") {
+    if (formIsDirty() && !window.confirm("Discard the changes you made to this event?")) return;
+    eventDialog._snapshot = null;
+  }
+  // The user tapped Events, so focus stays there rather than going back to the button that opened the page.
+  page._opener = $('.bottom-nav [data-nav="events"]');
+  page._openerSel = '.bottom-nav [data-nav="events"]';
+  closePage(page, reset);
+}
 
 /* ---------------------------------------------------------- list edits */
 
@@ -870,7 +978,7 @@ function openEventDialog(id) {
 }
 
 $("#btnNew").addEventListener("click", () => openEventDialog(null));
-$("#btnCancelEvent").addEventListener("click", closeEventForm);
+$("#btnCancelEvent").addEventListener("click", () => closeEventForm());
 $("#fRepeat").addEventListener("change", syncRepeatUi);
 fCategory.addEventListener("change", () => {
   const isNew = fCategory.value === NEW_CATEGORY;
@@ -963,12 +1071,12 @@ eventForm.addEventListener("submit", (e) => {
   eventDialog._opener = null;
   eventDialog._openerSel = isNarrow() ? "#detailPane h2" : `.event-card[data-id="${CSS.escape(saved.id)}"]`;
   eventDialog._snapshot = null;
-  eventDialog.close();
   state.filter = D.isPast(saved) ? "past" : "upcoming";
   state.query = "";
   state.cat = "";
   $("#search").value = "";
-  openEvent(saved.id);
+  // On a phone the form is a page with its own history entry; open the saved event once that is gone.
+  closePage(eventDialog, () => openEvent(saved.id));
 });
 
 function deleteSelected() {
@@ -992,10 +1100,12 @@ function formSnapshot() {
 }
 const formIsDirty = () => eventDialog._snapshot != null && formSnapshot() !== eventDialog._snapshot;
 
-function closeEventForm() {
-  if (formIsDirty() && !window.confirm("Discard the changes you made to this event?")) return;
+/** Close the form, asking first if it has changes. Returns false if the user chose to stay. */
+function closeEventForm(then) {
+  if (formIsDirty() && !window.confirm("Discard the changes you made to this event?")) return false;
   eventDialog._snapshot = null;
-  eventDialog.close();
+  closePage(eventDialog, typeof then === "function" ? then : undefined);
+  return true;
 }
 // Escape fires "cancel" on the dialog: ask before throwing away typed changes.
 eventDialog.addEventListener("cancel", (e) => {
@@ -1564,32 +1674,40 @@ $(".bottom-nav").addEventListener("click", (e) => {
   const b = e.target.closest("[data-nav]");
   if (!b) return;
   const nav = b.dataset.nav;
+  const page = openPage();
   if (nav === "events") {
-    if (layout.dataset.pane === "detail") goBack();
-    window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
+    goHome();
   } else if (nav === "add") {
-    openEventDialog(null);
+    if (page?.id === "eventDialog" && !state.editingId) { $("#fTitle").focus(); return; } // already on the Add page
+    const open = () => openEventDialog(null);
+    if (page?.id === "eventDialog") closeEventForm(open); // editing an event: leave it (asks first), then start a new one
+    else if (page) closePage(page, open);                 // from Settings
+    else open();
   } else if (nav === "settings") {
-    syncModeButtons();
-    b.setAttribute("aria-expanded", "true");
-    openModal(settingsSheet);
+    if (page?.id === "settingsSheet") return;             // already here
+    const open = () => { syncModeButtons(); b.setAttribute("aria-expanded", "true"); openModal(settingsSheet); };
+    if (page) closeEventForm(open);                        // from the Add/Edit page: asks first if it has changes
+    else open();
   }
 });
 
 settingsSheet.addEventListener("click", (e) => {
   if (e.target === settingsSheet) {
     // Only a tap outside the sheet's box (on the backdrop) closes it, not one on its padding.
+    // (As a page it has no backdrop, so there is nothing to tap outside.)
+    if (settingsSheet.classList.contains("as-page")) return;
     const r = settingsSheet.getBoundingClientRect();
     const outside = e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right;
     if (outside && (e.clientX || e.clientY)) settingsSheet.close();
     return;
   }
   const item = e.target.closest("[data-menu]");
-  if (item) { settingsSheet.close(); runMenu(item.dataset.menu); return; }
+  // As a page, Settings stays open underneath whatever the item opens, so closing that returns here.
+  if (item) { if (!settingsSheet.classList.contains("as-page")) settingsSheet.close(); runMenu(item.dataset.menu); return; }
   const mode = e.target.closest("[data-mode]");
   if (mode) { store.set("ep_theme", mode.dataset.mode); applyTheme(mode.dataset.mode); syncModeButtons(); }
 });
-$("#btnCloseSettings").addEventListener("click", () => settingsSheet.close());
+$("#btnCloseSettings").addEventListener("click", () => closePage(settingsSheet));
 settingsSheet.addEventListener("close", () => $('.bottom-nav [data-nav="settings"]').setAttribute("aria-expanded", "false"));
 $("#btnCloseAbout").addEventListener("click", () => $("#aboutDialog").close());
 

@@ -67,3 +67,14 @@ Budget and costs, shopping totals and food quantities, reminders, merged all-eve
 - [x] Regression run on the live files: admin checks 38/38
 - [ ] Publishing scan, commit and push (needs Isaac's go), then Pages check
 - [ ] Port Countdown 1.3.0 at the same time, then test the cross-app delete and the update prompt on the live sites (the installed 1.0.0 apps will show the old "close and reopen" note once, then 1.1.0 uses the new bar)
+
+## v1.2.0 (31 Dec 2026)
+- [x] Quick Spec agreed with Isaac (requirements 35 to 38)
+- [x] Prototype `prototypes/v1.2/`; 51 of 51 page tests pass in real Edge; Isaac signed off
+- [x] Ported to live as 1.2.0 (version, cache name `event-planner-v1.2.0`); user guide, README, overview, CHANGELOG, requirements and design notes updated
+- [ ] Regression run on the live files, publishing scan, commit and push, Pages check
+- [ ] Real-device check of the Back button and pages on iPhone and Android (Isaac)
+
+## After v1.2.0
+- [ ] Isaac: real-phone check of 1.2.0 (Back button and swipe-back, keyboard open on the Add page, Events reset, Settings items); devices on 1.1.0 should show the Update now / Later bar
+- [ ] Later idea: if a phone is rotated to a wide landscape with a page open, convert the page back to a pop-up

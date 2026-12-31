@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0 (December 2026)
+
+Phone navigation (screens under 600px wide; laptops and tablets are unchanged):
+
+- The bottom bar now shows where you are: the current tab's label is bold with a small bar under it, and screen readers hear "current page".
+- Events takes you home. It closes any open page, clears the search and occasion filter, switches to Upcoming, shows page 1, closes an open event and scrolls to the top. Sort and Group are kept. A form with unsaved typing asks before it is discarded.
+- Add/Edit event and Settings open as full pages instead of pop-ups, with the bottom bar still visible. The phone's Back button or swipe closes the page (asking first if the form has changes). After saving, the new event opens as before.
+- Cancel and Save stay pinned above the bottom bar on the Add page, clear of the raised + button.
+- Other dialogs (invitation, summary, guest picker, Master lists, Manage events, Colours, About, the backup/DELETE check) are still pop-ups, and closing one returns you to the page you were on.
+
 ## 1.1.0 (December 2026)
 
 - New "A new version is available" bar with Update now and Later. New versions no longer wait silently for the app to be reopened. Update now is refused while a form or dialog is open.
