@@ -72,7 +72,7 @@ Budget and costs, shopping totals and food quantities, reminders, merged all-eve
 - [x] Quick Spec agreed with Isaac (requirements 35 to 38)
 - [x] Prototype `prototypes/v1.2/`; 51 of 51 page tests pass in real Edge; Isaac signed off
 - [x] Ported to live as 1.2.0 (version, cache name `event-planner-v1.2.0`); user guide, README, overview, CHANGELOG, requirements and design notes updated
-- [ ] Regression run on the live files, publishing scan, commit and push, Pages check
+- [x] Regression run on the live files, publishing scan, commit and push (`a5a2e1b`), Pages serving 1.2.0
 - [ ] Real-device check of the Back button and pages on iPhone and Android (Isaac)
 
 ## After v1.2.0

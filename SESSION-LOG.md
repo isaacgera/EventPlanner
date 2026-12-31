@@ -166,3 +166,9 @@ Placeholder folder + docs created from the Ideas backlog via the New App Scaffol
 - Publishing scan over the folder (employer and personal identifiers, internal hosts, local paths): clean.
 - Findings worth remembering: a non-modal `<dialog>` plus `history.pushState` gives native Back-button behaviour for free, but the history entry must be removed before the next navigation starts (`closePage(dlg, then)`); toasts and the "another dialog took over" check must ignore page-mode dialogs; chained node test runs can hang after one finishes, so run them in separate processes.
 - Still to do: Isaac's check on real phones (Back button, swipe back on iPhone, page layout with the keyboard open, Events reset), then the phone update path (devices on 1.1.0 should show the Update now / Later bar).
+
+## v1.2.0 SHIPPED - 31 Dec 2026
+- Pushed commit `a5a2e1b` (15 files) to `isaacgera/EventPlanner` (main). Public backlog `Ideas.md` row set to `Built (Event Planner v1.2.0)` and pushed (`67a4b4f`, one-line diff, no work or employer details).
+- Regression on the live files before the push: pages 51/51, admin 38/38, update flow 15/15, toast 8/8, pager all except the known 320px one-row check (by design since 0.9.4).
+- Live site check: Pages serves `sw.js` with `event-planner-v1.2.0` (fetched from a page in headless Edge), and the published CHANGELOG and user guide show 1.2.0. A full headless click-through of the live site was not possible afterwards: the corporate web filter showed its "Internet Security" interstitial to the fresh test browser profile. The same click-through passed 51/51 against the identical files served locally.
+- Open: Isaac's real-phone check (Back button and swipe-back, keyboard open on the Add page, Events reset, Settings items); phones on 1.1.0 should offer the Update now / Later bar.
