@@ -172,3 +172,7 @@ Placeholder folder + docs created from the Ideas backlog via the New App Scaffol
 - Regression on the live files before the push: pages 51/51, admin 38/38, update flow 15/15, toast 8/8, pager all except the known 320px one-row check (by design since 0.9.4).
 - Live site check: Pages serves `sw.js` with `event-planner-v1.2.0` (fetched from a page in headless Edge), and the published CHANGELOG and user guide show 1.2.0. A full headless click-through of the live site was not possible afterwards: the corporate web filter showed its "Internet Security" interstitial to the fresh test browser profile. The same click-through passed 51/51 against the identical files served locally.
 - Open: Isaac's real-phone check (Back button and swipe-back, keyboard open on the Add page, Events reset, Settings items); phones on 1.1.0 should offer the Update now / Later bar.
+
+## v1.2.0 real-phone check - 31 Dec 2026
+- Isaac checked 1.2.0 on his phone and all six checks passed: the Update now / Later bar appeared and the update worked; Back button and swipe-back close the Add and Settings pages; Events with typed text asks first; the Add form is usable with the keyboard open; the "you are here" marker is correct; Events resets the view and keeps Sort.
+- First real-device confirmation of the update bar (1.1.0 and later).

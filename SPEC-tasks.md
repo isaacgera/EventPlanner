@@ -76,5 +76,5 @@ Budget and costs, shopping totals and food quantities, reminders, merged all-eve
 - [ ] Real-device check of the Back button and pages on iPhone and Android (Isaac)
 
 ## After v1.2.0
-- [ ] Isaac: real-phone check of 1.2.0 (Back button and swipe-back, keyboard open on the Add page, Events reset, Settings items); devices on 1.1.0 should show the Update now / Later bar
+- [x] Isaac: real-phone check of 1.2.0 passed on 31 Dec 2026 (update bar and update, Back and swipe-back, discard prompt, keyboard open on the Add page, marker, Events reset)
 - [ ] Later idea: if a phone is rotated to a wide landscape with a page open, convert the page back to a pop-up
